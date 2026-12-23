@@ -207,6 +207,8 @@ def evaluate(
             "abstention_reason": answer.abstention_reason,
             "unsupported_claim": answer.unsupported_claim,
             "citations": [citation.chunk_id for citation in answer.citations],
+            "n_sentences": answer.verification.get("n_sentences", 0),
+            "n_unsupported_sentences": len(answer.verification.get("unsupported_sentences", [])),
             "retrieved_chunk_ids": retrieved,
             "gold_supporting_chunk_ids": item.get("gold_supporting_chunk_ids", []),
             "recall": recall,
@@ -255,12 +257,16 @@ def evaluate(
     ]
     hallucination_values = [1.0 if r["unsupported_claim"] else 0.0 for r in answerable_records]
     false_answer_values = [1.0 if not r["abstained"] else 0.0 for r in unanswerable_records]
-    citation_values = [
-        r.get("confidence", 0.0) for r in per_item
-    ]  # placeholder replaced below by verification coverage if present
-    # The answerer exposes confidence per item; citation support is measured by
-    # the verifier and stored in the answer object, so recompute from the
-    # unsupported flag as a conservative lower bound.
+    # Cited chunks against the gold supporting chunks, for answered answerable items. An
+    # answer without citations has no precision and a recall of zero.
+    cited = [
+        (set(r["citations"]), set(r["gold_supporting_chunk_ids"]))
+        for r in answerable_records
+        if not r["abstained"] and r["gold_supporting_chunk_ids"]
+    ]
+    citation_precision = [len(c & g) / len(c) for c, g in cited if c]
+    citation_recall = [len(c & g) / len(g) for c, g in cited]
+    n_sentences = sum(r["n_sentences"] for r in per_item)
     citation_values = [
         0.0 if r["unsupported_claim"] else 1.0 for r in per_item if not r["abstained"]
     ]
@@ -296,6 +302,18 @@ def evaluate(
         "citation_support_rate": _summary(citation_values, n_resamples, seed)
         if citation_values
         else _summary([], n_resamples, seed),
+        "citation_precision": _summary(citation_precision, n_resamples, seed),
+        "citation_recall": _summary(citation_recall, n_resamples, seed),
+        "unsupported_sentence_rate": round(
+            sum(r["n_unsupported_sentences"] for r in per_item) / n_sentences, 6
+        )
+        if n_sentences
+        else None,
+        "n_sentences": n_sentences,
+        "abstained_by_generator": sum(
+            r["abstention_reason"] in {"generator_insufficient", "empty_generation"}
+            for r in per_item
+        ),
         "latency_p50_ms": round(float(np.percentile([r["latency_ms"] for r in per_item], 50)), 3),
         "latency_p95_ms": round(float(np.percentile([r["latency_ms"] for r in per_item], 95)), 3),
         "mean_latency_ms": _summary([r["latency_ms"] for r in per_item], n_resamples, seed),

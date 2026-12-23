@@ -1,0 +1,219 @@
+{
+  "notes": 1478,
+  "spacy_model": "en_core_web_lg",
+  "results": {
+    "regex/listed": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "notes_with_a_leak": 0.0,
+      "codes_kept": 1.0,
+      "mean_ms_per_note": 3.85,
+      "recall_by_type": {
+        "ADDRESS": 1.0,
+        "DATE": 1.0,
+        "EMAIL": 1.0,
+        "MRN": 1.0,
+        "NAME": 1.0,
+        "PHONE": 1.0,
+        "SSN": 1.0,
+        "ZIP": 1.0
+      },
+      "missed_by_type": {
+        "ADDRESS": 0,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 0,
+        "NAME": 0,
+        "PHONE": 0,
+        "SSN": 0,
+        "ZIP": 0
+      },
+      "false_positives_by_type": {
+        "ADDRESS": 0,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 0,
+        "NAME": 0,
+        "PHONE": 0,
+        "SSN": 0
+      }
+    },
+    "presidio/listed": {
+      "recall": 0.7742,
+      "precision": 0.9583,
+      "notes_with_a_leak": 1.0,
+      "codes_kept": 1.0,
+      "mean_ms_per_note": 45.22,
+      "recall_by_type": {
+        "ADDRESS": 0.0069,
+        "DATE": 1.0,
+        "EMAIL": 1.0,
+        "MRN": 0.157,
+        "NAME": 0.9933,
+        "PHONE": 1.0,
+        "SSN": 1.0,
+        "ZIP": 0.0809
+      },
+      "missed_by_type": {
+        "ADDRESS": 2430,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 1869,
+        "NAME": 41,
+        "PHONE": 0,
+        "SSN": 0,
+        "ZIP": 2249
+      },
+      "false_positives_by_type": {
+        "ADDRESS": 287,
+        "DATE": 798,
+        "EMAIL": 0,
+        "NAME": 149,
+        "PHONE": 13,
+        "SSN": 0
+      }
+    },
+    "presidio+regex/listed": {
+      "recall": 1.0,
+      "precision": 0.9554,
+      "notes_with_a_leak": 0.0,
+      "codes_kept": 1.0,
+      "mean_ms_per_note": 86.37,
+      "recall_by_type": {
+        "ADDRESS": 1.0,
+        "DATE": 1.0,
+        "EMAIL": 1.0,
+        "MRN": 1.0,
+        "NAME": 1.0,
+        "PHONE": 1.0,
+        "SSN": 1.0,
+        "ZIP": 1.0
+      },
+      "missed_by_type": {
+        "ADDRESS": 0,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 0,
+        "NAME": 0,
+        "PHONE": 0,
+        "SSN": 0,
+        "ZIP": 0
+      },
+      "false_positives_by_type": {
+        "ADDRESS": 287,
+        "DATE": 798,
+        "EMAIL": 0,
+        "MRN": 0,
+        "NAME": 149,
+        "PHONE": 13,
+        "SSN": 0
+      }
+    },
+    "regex/unseen": {
+      "recall": 0.7895,
+      "precision": 1.0,
+      "notes_with_a_leak": 1.0,
+      "codes_kept": 1.0,
+      "mean_ms_per_note": 5.02,
+      "recall_by_type": {
+        "ADDRESS": 1.0,
+        "DATE": 1.0,
+        "EMAIL": 1.0,
+        "MRN": 1.0,
+        "NAME": 0.0,
+        "PHONE": 1.0,
+        "SSN": 1.0,
+        "ZIP": 1.0
+      },
+      "missed_by_type": {
+        "ADDRESS": 0,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 0,
+        "NAME": 6142,
+        "PHONE": 0,
+        "SSN": 0,
+        "ZIP": 0
+      },
+      "false_positives_by_type": {
+        "ADDRESS": 0,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 0,
+        "PHONE": 0,
+        "SSN": 0
+      }
+    },
+    "presidio/unseen": {
+      "recall": 0.7752,
+      "precision": 0.9591,
+      "notes_with_a_leak": 1.0,
+      "codes_kept": 1.0,
+      "mean_ms_per_note": 44.62,
+      "recall_by_type": {
+        "ADDRESS": 0.0069,
+        "DATE": 1.0,
+        "EMAIL": 1.0,
+        "MRN": 0.1597,
+        "NAME": 0.9969,
+        "PHONE": 1.0,
+        "SSN": 1.0,
+        "ZIP": 0.0809
+      },
+      "missed_by_type": {
+        "ADDRESS": 2430,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 1863,
+        "NAME": 19,
+        "PHONE": 0,
+        "SSN": 0,
+        "ZIP": 2249
+      },
+      "false_positives_by_type": {
+        "ADDRESS": 261,
+        "DATE": 798,
+        "EMAIL": 0,
+        "NAME": 150,
+        "PHONE": 13,
+        "SSN": 0
+      }
+    },
+    "presidio+regex/unseen": {
+      "recall": 0.9993,
+      "precision": 0.9563,
+      "notes_with_a_leak": 0.0101,
+      "codes_kept": 1.0,
+      "mean_ms_per_note": 86.53,
+      "recall_by_type": {
+        "ADDRESS": 1.0,
+        "DATE": 1.0,
+        "EMAIL": 1.0,
+        "MRN": 1.0,
+        "NAME": 0.9969,
+        "PHONE": 1.0,
+        "SSN": 1.0,
+        "ZIP": 1.0
+      },
+      "missed_by_type": {
+        "ADDRESS": 0,
+        "DATE": 0,
+        "EMAIL": 0,
+        "MRN": 0,
+        "NAME": 19,
+        "PHONE": 0,
+        "SSN": 0,
+        "ZIP": 0
+      },
+      "false_positives_by_type": {
+        "ADDRESS": 261,
+        "DATE": 798,
+        "EMAIL": 0,
+        "MRN": 0,
+        "NAME": 150,
+        "PHONE": 13,
+        "SSN": 0
+      }
+    }
+  }
+}

@@ -75,6 +75,17 @@ def build_prompt(question: str, contexts: list[RetrievedChunk]) -> str:
     )
 
 
+def chat_messages(prompt: str) -> list[dict[str, str]]:
+    """Wrap a grounded prompt as chat messages; training and inference must share this."""
+    return [
+        {
+            "role": "system",
+            "content": "Answer only from the supplied clinical context and cite every sentence.",
+        },
+        {"role": "user", "content": prompt},
+    ]
+
+
 def _cite(index: int) -> str:
     return f"[{index}]"
 
@@ -594,27 +605,30 @@ class HFLocalGenerator:
         self._load()
 
     def _load(self) -> None:
+        import torch
         from transformers import AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
 
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        dtype = torch.bfloat16 if self.device == "cuda" else torch.float32
         last_error: Exception | None = None
         for model_name in (self.settings.llm_primary_model, self.settings.llm_fallback_model):
             try:
                 tokenizer = AutoTokenizer.from_pretrained(model_name)
                 if "t5" in model_name.lower():
-                    model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
+                    model = AutoModelForSeq2SeqLM.from_pretrained(model_name, dtype=dtype)
                     self._is_seq2seq = True
                 else:
-                    model = AutoModelForCausalLM.from_pretrained(model_name)
+                    model = AutoModelForCausalLM.from_pretrained(model_name, dtype=dtype)
                     self._is_seq2seq = False
                 if self.adapter_path:
                     from peft import PeftModel
 
                     model = PeftModel.from_pretrained(model, self.adapter_path)
-                model.eval()
+                model.to(self.device).eval()
                 self._model = model
                 self._tokenizer = tokenizer
                 self.name = f"hf-local:{model_name}" + (":lora" if self.adapter_path else "")
-                self.selection_reason = f"loaded {model_name} on CPU" + (
+                self.selection_reason = f"loaded {model_name} on {self.device}" + (
                     f" with adapter {self.adapter_path}" if self.adapter_path else ""
                 )
                 return
@@ -637,7 +651,9 @@ class HFLocalGenerator:
         prompt = build_prompt(question, contexts)
         max_tokens = max_new_tokens or self.settings.max_new_tokens
         if self._is_seq2seq:
-            inputs = self._tokenizer(prompt, return_tensors="pt", truncation=True, max_length=2048)
+            inputs = self._tokenizer(
+                prompt, return_tensors="pt", truncation=True, max_length=2048
+            ).to(self.device)
             with torch.no_grad():
                 output = self._model.generate(
                     **inputs, max_new_tokens=max_tokens, do_sample=False, num_beams=2
@@ -646,13 +662,7 @@ class HFLocalGenerator:
             input_tokens = int(inputs["input_ids"].shape[1])
             output_tokens = int(output.shape[1])
         else:
-            messages = [
-                {
-                    "role": "system",
-                    "content": "Answer only from the supplied clinical context and cite every sentence.",
-                },
-                {"role": "user", "content": prompt},
-            ]
+            messages = chat_messages(prompt)
             if hasattr(self._tokenizer, "apply_chat_template"):
                 chat_prompt = self._tokenizer.apply_chat_template(
                     messages, tokenize=False, add_generation_prompt=True
@@ -664,9 +674,11 @@ class HFLocalGenerator:
                 input_ids = self._tokenizer(
                     prompt, return_tensors="pt", truncation=True, max_length=2048
                 ).input_ids
+            input_ids = input_ids.to(self.device)
             with torch.no_grad():
                 output = self._model.generate(
                     input_ids,
+                    attention_mask=torch.ones_like(input_ids),
                     max_new_tokens=max_tokens,
                     do_sample=False,
                     pad_token_id=self._tokenizer.eos_token_id,

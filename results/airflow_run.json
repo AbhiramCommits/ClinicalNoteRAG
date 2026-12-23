@@ -1,0 +1,43 @@
+{
+  "airflow": "2.10.5",
+  "executor": "SequentialExecutor",
+  "dag_id": "clinical_embedding_refresh",
+  "run": "manually triggered",
+  "tasks": [
+    {
+      "task": "generate_or_sync_corpus",
+      "state": "success",
+      "seconds": 0.7
+    },
+    {
+      "task": "deid_scan",
+      "state": "success",
+      "seconds": 4.4
+    },
+    {
+      "task": "chunk_and_embed",
+      "state": "success",
+      "seconds": 132.5
+    },
+    {
+      "task": "upsert",
+      "state": "success",
+      "seconds": 3.7
+    },
+    {
+      "task": "smoke_query",
+      "state": "success",
+      "seconds": 3.4
+    },
+    {
+      "task": "publish_metrics",
+      "state": "success",
+      "seconds": 0.1
+    }
+  ],
+  "wall_s": 152.9,
+  "store": "pgvector",
+  "chunks_in_store": 13605,
+  "embedding_backend": "sentence-transformers:sentence-transformers/all-MiniLM-L6-v2",
+  "deid_backend": "regex"
+}

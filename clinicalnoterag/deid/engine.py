@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -57,6 +58,26 @@ class DeidResult:
         if include_text:
             payload["text"] = self.text
         return payload
+
+
+_PLACEHOLDER_RE = re.compile(r"\[[A-Z]+_\d+\]")
+
+# Record ids and codes that Presidio reports as names, dates, places or phone numbers.
+_CODE_RE = re.compile(
+    r"(?:CLM|ENC|PAT)-[\d-]+|(?:CO|PR|OA)-\d{1,3}|\d{4}-\d{2}(?!-?\d)"
+    r"|(?:ICD-10\s+)?[A-TV-Z]\d[\dAB](?:\.[\dA-Z]{0,4})?"
+    r"|(?:RxNorm|SNOMED|CPT)\s+\d+|\d{5}"
+)
+_CODE_CONTEXT_RE = re.compile(r"(?:RxNorm|SNOMED|CPT|ICD-10|CLM-|ENC-|PAT-)\s*$")
+
+
+def _is_clinical_code(text: str, start: int, end: int) -> bool:
+    """True when a span holds nothing but codes and record ids."""
+    span = text[start:end]
+    if _CODE_CONTEXT_RE.search(text[max(0, start - 10) : start]) and re.fullmatch(r"[\w.-]+", span):
+        return True
+    rest = _CODE_RE.sub("", span)
+    return rest != span and not re.search(r"\w", rest)
 
 
 _PRESIDIO_MAP = {
@@ -129,6 +150,8 @@ class DeidEngine:
             entity_type = _PRESIDIO_MAP.get(result.entity_type)
             if entity_type is None or not (0 <= result.start < result.end <= len(text)):
                 continue
+            if _is_clinical_code(text, result.start, result.end):
+                continue
             out.append(
                 PatternEntity(
                     entity_type, result.start, result.end, text[result.start : result.end]
@@ -141,7 +164,15 @@ class DeidEngine:
         if self._analyzer is None or self._anonymizer is None:
             return text
         try:
-            residual = self._analyzer.analyze(text=text, language="en")
+            # PHI types only. Presidio also reports licence, bank and passport numbers, and
+            # those recognizers match ICD-10, CPT and RxNorm codes.
+            residual = [
+                r
+                for r in self._analyzer.analyze(text=text, language="en")
+                if r.entity_type in _PRESIDIO_MAP
+                and not _is_clinical_code(text, r.start, r.end)
+                and not _PLACEHOLDER_RE.search(text[max(0, r.start - 1) : r.end + 1])
+            ]
             if not residual:
                 return text
             from presidio_anonymizer.entities import OperatorConfig

@@ -1,0 +1,54 @@
+{
+  "chunks": 13605,
+  "dim": 384,
+  "embedding_backend": "sentence-transformers:sentence-transformers/all-MiniLM-L6-v2",
+  "queries": 235,
+  "k": 5,
+  "stores": {
+    "faiss": {
+      "build_s": 1.171,
+      "filtered": {
+        "p50_ms": 5.136,
+        "p95_ms": 6.253,
+        "share_of_exact_top_k": 1.0,
+        "queries_with_too_few_results": 0
+      },
+      "unfiltered": {
+        "p50_ms": 0.332,
+        "p95_ms": 0.415,
+        "share_of_exact_top_k": 1.0,
+        "queries_with_too_few_results": 0
+      }
+    },
+    "pgvector": {
+      "build_s": 16.475,
+      "filtered": {
+        "p50_ms": 0.423,
+        "p95_ms": 0.818,
+        "share_of_exact_top_k": 1.0,
+        "queries_with_too_few_results": 0
+      },
+      "unfiltered": {
+        "p50_ms": 0.507,
+        "p95_ms": 0.649,
+        "share_of_exact_top_k": 0.8553,
+        "queries_with_too_few_results": 0
+      }
+    },
+    "pgvector, ef_search 200": {
+      "filtered": {
+        "p50_ms": 0.493,
+        "p95_ms": 0.577,
+        "share_of_exact_top_k": 1.0,
+        "queries_with_too_few_results": 0
+      },
+      "unfiltered": {
+        "p50_ms": 0.883,
+        "p95_ms": 1.428,
+        "share_of_exact_top_k": 0.9481,
+        "queries_with_too_few_results": 0
+      }
+    }
+  },
+  "pgvector_version": "0.8.7"
+}

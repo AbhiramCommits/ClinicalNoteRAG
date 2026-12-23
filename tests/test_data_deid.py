@@ -18,7 +18,7 @@ from clinicalnoterag.data.fhir_models import (
 from clinicalnoterag.data.notes_gen import generate_notes_for_bundle
 from clinicalnoterag.data.synthea_gen import generate_patient_bundle
 from clinicalnoterag.deid.audit import scan_corpus
-from clinicalnoterag.deid.engine import DeidEngine
+from clinicalnoterag.deid.engine import DeidEngine, _is_clinical_code
 
 
 def test_generated_bundle_is_valid_fhir(sample_bundles):
@@ -145,3 +145,32 @@ def test_presidio_forced_backend_fails_cleanly_when_unavailable(monkeypatch):
     monkeypatch.setattr(engine_module.DeidEngine, "_try_presidio", lambda self: None)
     with pytest.raises(RuntimeError):
         DeidEngine(backend="presidio")
+
+
+def test_presidio_keeps_clinical_codes_and_catches_unlisted_names():
+    pytest.importorskip("presidio_analyzer")
+    spacy = pytest.importorskip("spacy")
+    if not spacy.util.is_package("en_core_web_lg"):
+        pytest.skip("spaCy model en_core_web_lg is not installed")
+    text = (
+        "Eleanor Nakamura was seen on 2024-07-28 for claim CLM-0001-01. Assessment: "
+        "Cerebral infarction (ICD-10 I63.9). Procedures performed: 99213, 80053. "
+        "Lisinopril 10 MG oral tablet (RxNorm 314076)."
+    )
+    scrubbed = DeidEngine("presidio").scrub(text).text
+    for code in ("CLM-0001-01", "I63.9", "99213", "80053", "314076"):
+        assert code in scrubbed
+    for phi in ("Eleanor", "Nakamura", "2024-07-28"):
+        assert phi not in scrubbed
+
+
+@pytest.mark.parametrize("span", ["99213", "I63.9", "CLM-0001-01", "RxNorm 314076", "D50.9, J45.9"])
+def test_code_spans_are_recognised(span):
+    assert _is_clinical_code(span, 0, len(span))
+
+
+@pytest.mark.parametrize(
+    "span", ["2024-07-28", "12/20/1957", "Rosa Kaur", "66-year-old", "July 2024"]
+)
+def test_phi_spans_are_not_codes(span):
+    assert not _is_clinical_code(span, 0, len(span))

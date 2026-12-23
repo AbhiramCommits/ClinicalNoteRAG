@@ -239,7 +239,7 @@ def eval_command(
 @app.command("train")
 def train_command(
     component: str = typer.Option("all", help="all | lora | reranker"),
-    max_steps: int = typer.Option(12, min=1, max=200),
+    max_steps: int = typer.Option(120, min=1, help="Optimizer steps, 4 examples each."),
     seed: int = typer.Option(42),
 ) -> None:
     """Build SFT pairs, train the LoRA adapter and/or the fallback reranker."""

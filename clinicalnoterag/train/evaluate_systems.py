@@ -195,34 +195,32 @@ def run_system_comparison(
             "split; reranker is the fallback learned component."
         )
 
-        if (
-            include_lora
-            and Path(lora_dir).exists()
-            and (Path(lora_dir) / "adapter_config.json").exists()
-        ):
+        llm_systems = {"rag-qwen-base": None, "rag-lora": Path(lora_dir)} if include_lora else {}
+        for name, adapter in llm_systems.items():
+            if adapter is not None and not (adapter / "adapter_config.json").exists():
+                notes[name] = "not run: no trained adapter"
+                continue
             try:
-                lora_generator = HFLocalGenerator(active_settings, adapter_path=lora_dir)
-                lora_answerer = ClinicalAnswerer(
+                generator = HFLocalGenerator(active_settings, adapter_path=adapter)
+            except Exception as exc:  # noqa: BLE001 - record a real load failure
+                notes[name] = f"not run, model load failed: {type(exc).__name__}: {exc}"
+                continue
+            generator.generate("warm up", [], max_new_tokens=8)
+            results[name] = evaluate(
+                name,
+                ClinicalAnswerer(
                     retriever,
-                    generator=lora_generator,
+                    generator=generator,
                     settings=active_settings,
                     telemetry=TelemetryRecorder(active_settings.telemetry_path, enabled=False),
-                    system_name="rag-lora",
-                )
-                results["rag-lora"] = evaluate(
-                    "rag-lora",
-                    lora_answerer,
-                    test_items,
-                    k=k,
-                    seed=seed,
-                    eval_dir=out_dir,
-                )
-                notes["rag-lora"] = (
-                    "PEFT LoRA adapter trained with TRL SFTTrainer on the patient-disjoint "
-                    "train split, used with hybrid retrieval."
-                )
-            except Exception as exc:  # noqa: BLE001 - record a real load failure
-                notes["rag-lora"] = f"not run — adapter load failed: {type(exc).__name__}: {exc}"
+                    system_name=name,
+                ),
+                test_items,
+                k=k,
+                seed=seed,
+                eval_dir=out_dir,
+            )
+            notes[name] = generator.selection_reason
 
         delta_metrics = ["recall", "reciprocal_rank", "exact_match", "token_f1", "hallucination"]
         deltas: dict[str, Any] = {}
@@ -234,6 +232,16 @@ def run_system_comparison(
         a, b = _align(results["rag-tuned"], results["rag-zero-shot"], "false_answer")
         if len(a):
             deltas["false_answer"] = paired_bootstrap_delta(a, b, seed=seed).to_dict()
+
+        llm_deltas: dict[str, Any] = {}
+        for better, worse in (("rag-lora", "rag-qwen-base"), ("rag-lora", "rag-zero-shot")):
+            if better in results and worse in results:
+                llm_deltas[f"{better} vs {worse}"] = {
+                    metric: paired_bootstrap_delta(a, b, seed=seed).to_dict()
+                    for metric in ("exact_match", "token_f1", "hallucination")
+                    for a, b in [_align(results[better], results[worse], metric)]
+                    if len(a)
+                }
 
         lora_log_path = Path("artifacts/train/train_log.json")
         reranker_log_path = Path("artifacts/train/reranker_log.json")
@@ -256,6 +264,7 @@ def run_system_comparison(
             "seed": seed,
             "systems": {name: result.to_dict() for name, result in results.items()},
             "deltas_rag_tuned_vs_zero_shot": deltas,
+            "llm_deltas": llm_deltas,
             "notes": notes,
             "lora": {
                 "status": lora_log.get("status", "not attempted"),
@@ -318,7 +327,8 @@ def _write_markdown(
         "zero-shot-no-rag": " (generator only)",
         "rag-zero-shot": " (Step 3)",
         "rag-tuned": " (reranker)",
-        "rag-lora": " (LoRA adapter)",
+        "rag-qwen-base": " (untuned Qwen)",
+        "rag-lora": " (Qwen + LoRA)",
     }
     for name, result in results.items():
         lines.append(_row(name, result, labels.get(name, "")))
