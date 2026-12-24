@@ -15,8 +15,9 @@ benchmark, the baseline reaches Recall@5 1.000, MRR 0.941 [0.918, 0.962], exact
 match 1.000, hallucination rate 0.000, false-answer rate 0.000, and abstention
 precision/recall 1.000/1.000. A patient-disjoint comparison shows a trained
 fallback reranker improves MRR from 0.929 to 1.000 (paired delta +0.071, 95% CI
-[0.014, 0.129], p=0.011), while a 12-step Qwen2.5-0.5B LoRA adapter fails the
-citation contract (94.3% unsupported-claim rate). These are upper-bound
+[0.014, 0.129], p=0.011), and LoRA raises
+complete answers on 35 held-out questions from 12 to 28 (Qwen2.5 0.5B) and from
+14 to 33 (Qwen2.5 7B). These are upper-bound
 synthetic results, not clinical validation.
 
 ## 1. Background
@@ -117,7 +118,7 @@ SFT pairs use numbered context plus question as prompt and a cited gold answer
 (or abstention target) as completion. Splits are strictly by patient: 24 train
 (162 items), 5 validation (30), 5 held-out test (43). A PEFT LoRA adapter
 (r=8, alpha=16, dropout=0.05, `q_proj,v_proj`) is trained with TRL SFTTrainer
-for 12 steps on CPU. A fallback cross-encoder-style MLP reranker is also
+for 120 steps on one NVIDIA A40, in the chat format used at inference. A fallback cross-encoder-style MLP reranker is also
 trained on 32 retrieval features and the same splits; it is labeled as the
 fallback learned component.
 
@@ -135,10 +136,9 @@ The build ran on macOS arm64 (8 CPU, 16 GB RAM, no GPU), Python 3.11.14,
 PyTorch 2.15.0, Transformers 5.23.0, Sentence-Transformers 6.3.0, and FAISS
 1.16.0. `make reproduce` from a clean generated-data state exited 0 in 20:53.
 The main index used MiniLM; tests and offline smoke used hashing. The main
-generator was `extractive-offline`. A 12-step LoRA adapter and a fallback
-reranker were trained. The commercial API was not run (no `OPENAI_API_KEY`).
-Airflow was not installed; the DAG imported through a shim and the same
-functions ran locally.
+generator was `extractive-offline`. LoRA adapters for Qwen2.5 0.5B and 7B were trained and
+evaluated on an NVIDIA A40. The commercial API was not run (no `OPENAI_API_KEY`).
+The Airflow 2.10 DAG completed against pgvector in Docker.
 
 ## 4. Results
 
@@ -160,7 +160,7 @@ On the 235-item benchmark at k=5 (hybrid, seed 42):
 | Token F1 | 1.000 [1.000, 1.000] | 195 |
 | Numeric accuracy | 1.000 [1.000, 1.000] | 80 |
 | Code-aware accuracy | 1.000 [1.000, 1.000] | 135 |
-| Hallucination rate | 0.000 [0.000, 0.000] | 195 |
+| Unsupported-sentence rate | 0.000 [0.000, 0.000] | 195 |
 | False-answer rate | 0.000 [0.000, 0.000] | 40 |
 | Abstention precision / recall | 1.000 / 1.000 | 235 |
 | Code P/R/F1 micro and macro | 1.000 / 1.000 / 1.000 | 135 |
@@ -181,25 +181,36 @@ channel.
 
 The held-out set had 43 items from 5 patients:
 
-| System | Recall@k | MRR | Exact | Token F1 | Hallucination | False answer | p50 ms | p95 ms |
+| System | Recall@k | MRR | Exact | Token F1 | Unsupported | False answer | p50 ms | p95 ms |
 | --- | --- | --- | --- | --- | --- | --- | ---: | ---: |
 | zero-shot-no-rag | 0.000 | 0.000 | 0.000 | 0.037 | 0.000 | 0.000 | 0 | 0 |
 | rag-zero-shot | 1.000 | 0.929 | 1.000 | 1.000 | 0.000 | 0.000 | 42 | 110 |
 | rag-tuned (reranker) | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | 0.000 | 36 | 46 |
-| rag-lora | 1.000 | 0.929 | 0.000 | 0.403 | 0.943 | 0.000 | 12,918 | 21,922 |
 | rag-commercial-api | not run — no API key | | | | | | | |
 
 Paired bootstrap deltas (tuned vs zero-shot): MRR **+0.0714 [0.0143, 0.1286],
 p=0.011**; recall, exact match, token F1, hallucination, and false answer were
 all 0.000 with p=1.000 because the baseline was already perfect. The reranker
-improves ranking, not coverage or accuracy, on this easy set. The LoRA adapter
-learned style but not citations: 94.3% of answerable answers contain an
-unsupported sentence and exact match is 0. The commercial row is not invented.
+improves ranking, not coverage or accuracy, on this easy set. 
+
+Language-model generators on the 35 answerable questions (`results/generators/`):
+
+| Generator | Complete | Incomplete | Wrong or refused | Unsupported sentence |
+| --- | ---: | ---: | ---: | ---: |
+| Extractive rules | 35 | 0 | 0 | 0.00 |
+| Qwen2.5 0.5B, not tuned | 12 | 15 | 8 | 0.97 |
+| Qwen2.5 0.5B + LoRA | 28 | 0 | 7 | 0.06 |
+| Qwen2.5 7B, not tuned | 14 | 18 | 3 | 0.29 |
+| Qwen2.5 7B + LoRA | 33 | 0 | 2 | 0.00 |
+
+Most incomplete answers from the untuned 7B model are correct but leave out a code. On the
+three total-bill questions the untuned 7B model showed its working and was right each time;
+the tuned one gave only a total and was right once.
 
 ### 4.3 Training and service
 
-The LoRA run used 162 train and 30 validation examples, 12 steps, CPU fp32, and
-341.539 s; validation loss fell from 2.162 to 2.025. The fallback reranker used
+The LoRA runs used 162 train and 30 validation examples and 120 steps: 59 s for the 0.5B
+model (validation loss 0.385 at step 20, 0.035 at step 120) and 113 s for 7B (0.268 to 0.006). The fallback reranker used
 272 train and 45 validation pairs, 120 epochs, hidden 32; best validation loss
 was 0.185113, and held-out retrieval MRR rose from 0.928571 to 1.000000 with
 Recall@5 unchanged at 1.000.
@@ -233,10 +244,8 @@ come from the k=1 stress condition (`artifacts/eval/rag-k1-error-analysis.json`)
    `generator_insufficient`. This is safe behavior but lowers answerable
    coverage; claim questions need scoped expansion across the Claim and
    ClaimResponse pair.
-6. **LoRA adapter.** 94.3% unsupported answers and no exact matches. A typical
-   failure is a short diagnosis phrase without `[n]` markers; the verifier
-   flags every sentence. Twelve steps on 162 examples shift style but not
-   citation discipline.
+6. **LoRA adapters.** All remaining errors are counts and sums. The 0.5B model miscounts
+   encounters and denied claims; the 7B model gets two of three billing totals wrong.
 
 ## 6. Discussion
 
@@ -250,22 +259,19 @@ share code tokens, so both channels find the same evidence and RRF mainly
 reorders. The reranker improved ranking because it learned code, identifier,
 and lexical-overlap signals that separate gold chunks from other patient facts.
 
-The LoRA result is a useful negative finding. A 0.5B adapter trained for 12
-steps on 162 synthetic examples does not learn citation discipline. Adapter
-training must be evaluated with the same verifier and abstention metrics as the
-base system, not only with loss.
+The LoRA result cuts both ways. 162 examples were enough to teach citations and the expected
+detail, but the short target answers also taught the 7B model to skip the working it needs for
+sums. Adapters must be evaluated by question type, not only by loss or an average.
 
 ## 7. Limitations
 
 All data are synthetic and templated; notes repeat FHIR codes, making the task
 easier than real documentation. The benchmark is closed-world and shares
 bundles with the index. No clinician reviewed questions, answers, or citation
-spans. De-identification recall is exact only for injected strings and the
-synthetic gazetteer; Presidio did not run. The extractive generator's zero
-hallucination is structural. The LoRA adapter is tiny and undertrained. The
-commercial baseline, Airflow scheduler, full-scale pgvector ingest, and cloud
-deployment were not executed; the latter two were contract-tested or rendered
-as dry-run manifests. CIs of [1.000, 1.000] reflect a small, easy benchmark.
+spans. The regex de-identifier finds no name
+outside its list; with Presidio added, 1.0% of notes still leak. The extractive generator's zero
+hallucination is structural. The
+commercial baseline and the cloud deployment were not run. CIs of [1.000, 1.000] reflect a small, easy benchmark.
 
 ## 8. Future work
 

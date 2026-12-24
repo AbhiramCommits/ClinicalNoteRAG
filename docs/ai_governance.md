@@ -33,7 +33,7 @@ security, clinical, and regulatory review.
 | Over-abstention | Medium: unusable system | Medium on sparse records | Abstention rate, answerable abstention, false-answer/abstention P/R | Threshold tuning, per-family review, human escalation path | Product owner |
 | Under-abstention / false answers | High: unsafe answer | Low in extractive baseline; high in undertrained adapters | False-answer rate on unanswerable items, adversarial suite | Abstention gate, key-entity check, generator insufficiency signal | ML lead |
 | Cost/latency overrun | Medium: operational burden | Low for local; high for commercial | JSONL telemetry, p50/p95, cost model, `/metrics` | Local fallback, cost model, request limits, cache/refresh strategy | Operations |
-| Unsafe LoRA/adapter behavior | High: ungrounded medical text | High at 12 steps/162 examples | Held-out system comparison, hallucination metric | Adapter not selected unless it passes citation/abstention gates | ML lead |
+| Unsafe LoRA/adapter behavior | High: ungrounded medical text | Medium: tuned models still get counts and sums wrong | Held-out system comparison, hallucination metric | Adapter not selected unless it passes citation/abstention gates | ML lead |
 | Demographic/language bias | High: inequitable performance | Unknown | Not measured in this build | Future stratified evaluation; diverse synthetic pools; human review | Responsible AI lead |
 | Cloud misconfiguration | High: data exposure/cost | Unknown | Dry-run manifests, security review | Dry-run only, documented IAM roles, no credentials in image, `--apply` explicit | Platform/security |
 
@@ -99,9 +99,8 @@ The evaluation harness reports Recall@k, MRR, exact match, token F1, numeric and
 code-aware accuracy, hallucination/unsupported rate, false-answer rate,
 abstention precision/recall and code P/R/F1 with 10,000-resample bootstrap CIs.
 The multi-system comparison uses a patient-disjoint test split and paired
-bootstrap deltas. The LoRA adapter is not selected if it fails citation and
-abstention gates; in this build it produced 94.3% unsupported answers and was
-reported separately.
+bootstrap deltas. The LoRA adapters pass the citation check (0 to 6%
+unsupported answers) but still make mistakes in counts and sums.
 
 ## 4. Human-in-the-loop points
 

@@ -320,7 +320,7 @@ def _write_markdown(
         f"retrieval mode hybrid, seed {comparison['seed']}. Intervals are 95% percentile "
         "bootstrap CIs with 10,000 resamples.",
         "",
-        "| System | Recall@k | MRR | Exact | Token F1 | Hallucination | False answer | Abst P | Abst R | Code F1 micro | p50 ms | p95 ms | Cost/query |",
+        "| System | Recall@k | MRR | Exact | Token F1 | Unsupported sentence | False answer | Abst P | Abst R | Code F1 micro | p50 ms | p95 ms | Cost/query |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |",
     ]
     labels = {
