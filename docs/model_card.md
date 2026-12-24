@@ -10,9 +10,8 @@ end-to-end trained model. The served system is composed of:
 - **Corpus generator:** deterministic synthetic FHIR R4 generator
   (`clinicalnoterag.data.synthea_gen`) and templated note generator. All records
   are synthetic; no real patient data was used.
-- **De-identifier:** regex/gazetteer fallback (`regex` backend) with typed
-  reversible placeholders. Presidio is implemented and tried first but was not
-  importable in this build.
+- **De-identifier:** regex with a name list, or Presidio, or both, with typed reversible
+  placeholders. Use both: each alone leaked in every note that had a name or address it did not know.
 - **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2`, 384
   dimensions, L2-normalized. Offline fallback: deterministic hashed TF-IDF,
   512 dimensions.
@@ -23,12 +22,9 @@ end-to-end trained model. The served system is composed of:
   metadata prefilter.
 - **Selected generator for `rag-tuned`:** deterministic `extractive-offline`
   generator plus a trained fallback MLP reranker.
-- **LoRA adapter:** PEFT LoRA on `Qwen/Qwen2.5-0.5B-Instruct`, r=8,
-  alpha=16, dropout=0.05, target modules `q_proj,v_proj`, trained with TRL
-  SFTTrainer for 12 optimizer steps on CPU fp32, maximum length 1024, batch 1
-  with gradient accumulation 4, learning rate 2e-4, seed 42. The adapter exists
-  at `artifacts/adapters/clinical-lora/` and was evaluated as `rag-lora`; it was
-  **not selected** because it did not learn the citation contract.
+- **LoRA adapters:** PEFT LoRA on Qwen2.5 0.5B and 7B Instruct, r=8, alpha=16, dropout=0.05,
+  target modules `q_proj,v_proj`, 120 steps on an NVIDIA A40 in bf16, batch 1 with gradient
+  accumulation 4, learning rate 2e-4, seed 42. The extractive generator stays the default because it needs no GPU.
 - **Fallback learned component:** 32-feature MLP reranker, hidden dimension
   32, 120 epochs, trained on 272 train pairs and 45 validation pairs, best
   validation loss 0.185113. It is stored at
@@ -42,8 +38,7 @@ validation patients (30 items), 5 test patients (43 items). No patient appears
 in more than one split. The split is recorded in `data/sft/split_manifest.json`
 and produced by `clinicalnoterag.train.dataset.split_patients` with seed 42.
 
-**Training path that ran:** LoRA status **trained** (341.539 s on CPU, validation
-loss 2.162 → 2.025); fallback reranker status **trained** (held-out MRR
+**Training that ran:** LoRA (59 s for 0.5B, 113 s for 7B); fallback reranker status **trained** (held-out MRR
 0.928571 → 1.000000, Recall@5 1.000). The primary `rag-tuned` deployment uses
 the reranker; the LoRA adapter is reported separately and is never silently
 substituted.
@@ -77,7 +72,7 @@ retrieval, seed 42, 10,000 bootstrap resamples. All numbers are from
 | Token F1 | 1.000 [1.000, 1.000] |
 | Numeric accuracy | 1.000 [1.000, 1.000] (80 items) |
 | Code-aware accuracy | 1.000 [1.000, 1.000] (135 items) |
-| Hallucination (unsupported-claim) rate | 0.000 [0.000, 0.000] |
+| Unsupported-sentence rate | 0.000 [0.000, 0.000] |
 | False-answer rate on unanswerable | 0.000 [0.000, 0.000] |
 | Abstention precision / recall | 1.000 / 1.000 |
 | Code extraction P/R/F1 micro and macro | 1.000 / 1.000 / 1.000 |
@@ -86,12 +81,21 @@ retrieval, seed 42, 10,000 bootstrap resamples. All numbers are from
 
 Held-out test comparison (43 items, 5 patients; 95% bootstrap CIs):
 
-| System | Recall@k | MRR | Exact | Token F1 | Hallucination |
+| System | Recall@k | MRR | Exact | Token F1 | Unsupported |
 | --- | --- | --- | --- | --- | --- |
 | zero-shot-no-rag | 0.000 | 0.000 | 0.000 | 0.037 | 0.000 |
 | rag-zero-shot | 1.000 | 0.929 | 1.000 | 1.000 | 0.000 |
 | rag-tuned (reranker) | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 |
-| rag-lora | 1.000 | 0.929 | 0.000 | 0.403 | 0.943 |
+
+Language-model generators on the 35 answerable questions:
+
+| Generator | Complete | Incomplete | Wrong or refused | Unsupported sentence |
+| --- | ---: | ---: | ---: | ---: |
+| Extractive rules | 35 | 0 | 0 | 0.00 |
+| Qwen2.5 0.5B, not tuned | 12 | 15 | 8 | 0.97 |
+| Qwen2.5 0.5B + LoRA | 28 | 0 | 7 | 0.06 |
+| Qwen2.5 7B, not tuned | 14 | 18 | 3 | 0.29 |
+| Qwen2.5 7B + LoRA | 33 | 0 | 2 | 0.00 |
 
 The reranker improves MRR by +0.0714 [0.0143, 0.1286] with paired p=0.011.
 Other paired deltas are zero because the baseline is perfect on them. The
@@ -140,7 +144,7 @@ numbers are reported for it.
   indexed. `artifacts/` is gitignored.
 - The real build audited 1,478 documents and measured a PHI leak rate of 0.000
   with per-entity recall 1.000 for all eight entity types under the regex
-  backend. Presidio was not importable, so this is **not** a real-world PHI
+  backend. Names outside the list are missed (see `results/deid_comparison.json`), so this is **not** a real-world PHI
   guarantee. The audit is closed-world against the exact injected strings.
 - The vector store contains de-identified text and metadata ids only; a test
   asserts that a sample patient's name and MRN do not appear in stored text or
@@ -156,10 +160,9 @@ numbers are reported for it.
 - **Citation verifier:** token/code overlap can accept incomplete answers that
   quote one true fact while omitting others. It can also be conservative about
   valid paraphrases.
-- **LoRA failure:** the 12-step 0.5B adapter produced 94.3% unsupported answers
-  and no exact matches; small-scale tuning is not a substitute for evaluation.
-- **De-identification:** regex gazetteer performance on unseen name formats,
-  dialects, or address layouts is unknown.
+- **Counts and sums:** all errors of the tuned models are counts or billing totals.
+- **De-identification:** the regex method finds no name outside its list. Regex and Presidio
+  together still leaked in 1.0% of notes with new names.
 - **Demographic bias:** no demographic fairness analysis was performed; the
   synthetic pools are not representative.
 

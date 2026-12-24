@@ -1,0 +1,288 @@
+{
+  "qwen2.5-0.5B": {
+    "rag-zero-shot": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 35,
+        "incomplete": 0,
+        "wrong": 0,
+        "refused": 0
+      },
+      "facts_complete": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_recall": {
+        "value": 0.969048,
+        "ci_low": 0.916667,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 0,
+      "latency_ms": {
+        "p50": 227,
+        "p95": 258
+      }
+    },
+    "rag-qwen-base": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 12,
+        "incomplete": 15,
+        "wrong": 8,
+        "refused": 0
+      },
+      "facts_complete": {
+        "value": 0.342857,
+        "ci_low": 0.2,
+        "ci_high": 0.514286,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 0.085714,
+        "ci_low": 0.0,
+        "ci_high": 0.2,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "citation_recall": {
+        "value": 0.057143,
+        "ci_low": 0.0,
+        "ci_high": 0.128571,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.971429,
+        "ci_low": 0.914286,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 0,
+      "latency_ms": {
+        "p50": 472,
+        "p95": 2128
+      }
+    },
+    "rag-lora": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 28,
+        "incomplete": 0,
+        "wrong": 7,
+        "refused": 0
+      },
+      "facts_complete": {
+        "value": 0.8,
+        "ci_low": 0.657143,
+        "ci_high": 0.914286,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 0.971429,
+        "ci_low": 0.914286,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_recall": {
+        "value": 0.845238,
+        "ci_low": 0.742857,
+        "ci_high": 0.935714,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.057143,
+        "ci_low": 0.0,
+        "ci_high": 0.142857,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 0,
+      "latency_ms": {
+        "p50": 1099,
+        "p95": 3259
+      }
+    }
+  },
+  "qwen2.5-7B": {
+    "rag-zero-shot": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 35,
+        "incomplete": 0,
+        "wrong": 0,
+        "refused": 0
+      },
+      "facts_complete": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_recall": {
+        "value": 0.969048,
+        "ci_low": 0.916667,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 0,
+      "latency_ms": {
+        "p50": 229,
+        "p95": 265
+      }
+    },
+    "rag-qwen-base": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 14,
+        "incomplete": 18,
+        "wrong": 2,
+        "refused": 1
+      },
+      "facts_complete": {
+        "value": 0.4,
+        "ci_low": 0.228571,
+        "ci_high": 0.571429,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 0.971429,
+        "ci_low": 0.914286,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 0.941176,
+        "ci_low": 0.867647,
+        "ci_high": 1.0,
+        "n": 34
+      },
+      "citation_recall": {
+        "value": 0.892857,
+        "ci_low": 0.792857,
+        "ci_high": 0.971429,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.285714,
+        "ci_low": 0.142857,
+        "ci_high": 0.428571,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 1,
+      "latency_ms": {
+        "p50": 1219,
+        "p95": 3007
+      }
+    },
+    "rag-lora": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 33,
+        "incomplete": 0,
+        "wrong": 2,
+        "refused": 0
+      },
+      "facts_complete": {
+        "value": 0.942857,
+        "ci_low": 0.857143,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_recall": {
+        "value": 0.835714,
+        "ci_low": 0.738095,
+        "ci_high": 0.92619,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 0,
+      "latency_ms": {
+        "p50": 1289,
+        "p95": 3631
+      }
+    }
+  }
+}

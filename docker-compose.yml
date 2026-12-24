@@ -43,6 +43,20 @@ services:
       db:
         condition: service_healthy
 
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/airflow.Dockerfile
+    container_name: clinicalnoterag-airflow
+    profiles: ["airflow"]
+    environment:
+      VECTOR_BACKEND: pgvector
+      POSTGRES_DSN: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-clinicalnoterag}
+      LLM_BACKEND: extractive
+    depends_on:
+      db:
+        condition: service_healthy
+
   api:
     build:
       context: .

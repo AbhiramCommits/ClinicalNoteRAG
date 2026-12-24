@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from clinicalnoterag.config import Settings
+from clinicalnoterag.rag.generators import chat_messages
 from clinicalnoterag.seeds import set_global_seed
 
 
@@ -55,12 +56,20 @@ def _plot(history: list[dict[str, Any]], png_path: Path, title: str) -> str | No
         return None
 
 
+def _chat_example(row: dict[str, Any]) -> dict[str, Any]:
+    """One SFT pair in the chat format the generator uses at inference time."""
+    return {
+        "prompt": chat_messages(row["prompt"]),
+        "completion": [{"role": "assistant", "content": row["completion"]}],
+    }
+
+
 def train_lora(
     settings: Settings,
     data_dir: str | Path = "data/sft",
     output_dir: str | Path = "artifacts/adapters/clinical-lora",
     log_path: str | Path = "artifacts/train/train_log.json",
-    max_steps: int = 12,
+    max_steps: int = 120,
     max_length: int = 1024,
 ) -> dict[str, Any]:
     """Train and save a LoRA adapter, recording the real outcome.
@@ -114,16 +123,18 @@ def train_lora(
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
         lengths = [
-            len(tokenizer(row["text"], truncation=True, max_length=max_length)["input_ids"])
-            for row in train_rows[:20]
+            len(tokenizer(row["prompt"])["input_ids"])
+            + len(tokenizer(row["completion"])["input_ids"])
+            for row in train_rows + val_rows
         ]
-        log["sample_token_lengths"] = lengths
+        log["token_length_max"] = max(lengths)
+        log["epochs"] = round(max_steps * 4 / len(train_rows), 2)
 
         use_cuda = torch.cuda.is_available()
         dtype = torch.bfloat16 if use_cuda and torch.cuda.is_bf16_supported() else torch.float32
         model = AutoModelForCausalLM.from_pretrained(
             settings.llm_primary_model,
-            torch_dtype=dtype,
+            dtype=dtype,
         )
         model.config.use_cache = False
         log["device"] = "cuda" if use_cuda else "cpu"
@@ -141,8 +152,9 @@ def train_lora(
             ],
             bias="none",
         )
+        eval_steps = max(1, max_steps // 6)
         sft_config = SFTConfig(
-            output_dir=str(output_dir),
+            output_dir=str(Path(output_dir).with_name("lora-checkpoints")),
             max_steps=max_steps,
             per_device_train_batch_size=1,
             per_device_eval_batch_size=1,
@@ -150,15 +162,19 @@ def train_lora(
             learning_rate=settings.learning_rate,
             logging_steps=1,
             eval_strategy="steps",
-            eval_steps=max(1, max_steps // 4),
-            save_strategy="no",
+            eval_steps=eval_steps,
+            save_strategy="steps",
+            save_steps=eval_steps,
+            save_total_limit=1,
+            load_best_model_at_end=True,
+            metric_for_best_model="eval_loss",
+            greater_is_better=False,
             report_to="none",
             use_cpu=not use_cuda,
             bf16=use_cuda and torch.cuda.is_bf16_supported(),
             fp16=False,
             max_length=max_length,
-            dataset_text_field="text",
-            completion_only_loss=False,
+            completion_only_loss=True,
             packing=False,
             seed=settings.seed,
             data_seed=settings.seed,
@@ -168,8 +184,8 @@ def train_lora(
         trainer = SFTTrainer(
             model=model,
             args=sft_config,
-            train_dataset=Dataset.from_list([{"text": row["text"]} for row in train_rows]),
-            eval_dataset=Dataset.from_list([{"text": row["text"]} for row in val_rows]),
+            train_dataset=Dataset.from_list([_chat_example(row) for row in train_rows]),
+            eval_dataset=Dataset.from_list([_chat_example(row) for row in val_rows]),
             peft_config=lora_config,
             processing_class=tokenizer,
         )
@@ -185,6 +201,8 @@ def train_lora(
                 "adapter_dir": str(output_dir),
                 "history": history,
                 "log_history_points": len(history),
+                "best_eval_loss": trainer.state.best_metric,
+                "best_step": trainer.state.best_global_step,
                 "train_runtime_sec": round(
                     float(trainer.state.log_history[-1].get("train_runtime", 0.0)), 3
                 )
