@@ -52,8 +52,7 @@ _ADDRESS_RE = re.compile(
     r"(?:,\s*[A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+)*,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?)?"
 )
 _ZIP_RE = re.compile(
-    r"(?<=,\s[A-Z]{2}\s)\d{5}(?:-\d{4})?\b"
-    r"|\b(?:ZIP|Zip|zip)\s*:?\s*\d{5}(?:-\d{4})?\b"
+    r"(?<=,\s[A-Z]{2}\s)\d{5}(?:-\d{4})?\b" r"|\b(?:ZIP|Zip|zip)\s*:?\s*\d{5}(?:-\d{4})?\b"
 )
 
 

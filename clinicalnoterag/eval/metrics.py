@@ -53,7 +53,19 @@ def exact_match(prediction: str, gold: str) -> float:
     return 1.0 if normalize_answer(prediction) == normalize_answer(gold) else 0.0
 
 
-NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+NUMBER_WORDS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+]
 NUMBER_WORD_RE = re.compile(rf"\b({'|'.join(NUMBER_WORDS)})\b", re.IGNORECASE)
 
 
@@ -79,11 +91,7 @@ def numeric_match(prediction: str, gold: float, rel_tol: float = 1e-6) -> float:
     values = extract_numbers(prediction)
     if word:
         values.append(float(NUMBER_WORDS.index(word.group(1).lower())))
-    return (
-        1.0
-        if any(abs(value - float(gold)) <= tolerance for value in values)
-        else 0.0
-    )
+    return 1.0 if any(abs(value - float(gold)) <= tolerance for value in values) else 0.0
 
 
 def retrieval_recall(retrieved: Iterable[str], gold: Iterable[str]) -> float | None:

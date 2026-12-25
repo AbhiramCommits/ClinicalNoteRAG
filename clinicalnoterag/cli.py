@@ -307,9 +307,7 @@ def compare_systems_command(
 
     settings = get_settings()
     set_global_seed(seed)
-    result = run_system_comparison(
-        settings=settings, k=k, seed=seed, include_lora=local_llm
-    )
+    result = run_system_comparison(settings=settings, k=k, seed=seed, include_lora=local_llm)
     typer.echo(
         json.dumps(
             {
