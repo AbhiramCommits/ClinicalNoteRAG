@@ -98,9 +98,9 @@ Language-model generators on the 35 answerable questions:
 | Qwen2.5 7B + LoRA | 33 | 0 | 2 | 0.00 |
 
 The reranker improves MRR by +0.0714 [0.0143, 0.1286] with paired p=0.011.
-Other paired deltas are zero because the baseline is perfect on them. The
-commercial API baseline was not run because no `OPENAI_API_KEY` was present; no
-numbers are reported for it.
+Other paired deltas are zero because the baseline is perfect on them. Two
+Gemini models were run as the commercial API baseline: 15 of 35 complete answers
+each, mostly because they leave out codes (`results/generators/summary.md`).
 
 ## Evaluation data
 

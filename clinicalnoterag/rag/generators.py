@@ -12,6 +12,7 @@ from typing import Any, Protocol, runtime_checkable
 import httpx
 
 from clinicalnoterag.config import Settings
+from clinicalnoterag.deid.patterns import find_entities
 from clinicalnoterag.embedding_utils import count_tokens
 from clinicalnoterag.rag.retriever import RetrievedChunk
 from clinicalnoterag.telemetry import estimate_cost_usd
@@ -697,8 +698,16 @@ class HFLocalGenerator:
         )
 
 
+class IdentifierLeakError(RuntimeError):
+    """Raised instead of sending text that still contains a personal identifier."""
+
+
 class OpenAIGenerator:
-    """Commercial API baseline; only constructible when OPENAI_API_KEY is set."""
+    """Commercial API baseline; only constructible when OPENAI_API_KEY is set.
+
+    Works with any server that speaks OpenAI's chat format. Every prompt goes through the
+    de-identification patterns first, and nothing is sent if they find an identifier.
+    """
 
     def __init__(self, settings: Settings) -> None:
         if not settings.openai_api_key:
@@ -714,28 +723,40 @@ class OpenAIGenerator:
         filters: dict[str, Any] | None = None,
         max_new_tokens: int | None = None,
     ) -> GenerationResult:
-        """Call the OpenAI chat completions API with the grounded prompt."""
+        """Call the chat completions API with the grounded prompt.
+
+        ``max_new_tokens`` is the limit for local models. Here the limit also has to cover
+        hidden reasoning, so ``openai_max_tokens`` is used instead.
+        """
+        del max_new_tokens
         prompt = build_prompt(question, contexts)
-        response = httpx.post(
-            "https://api.openai.com/v1/chat/completions",
-            headers={"Authorization": f"Bearer {self.settings.openai_api_key}"},
-            json={
-                "model": self.settings.openai_model,
-                "messages": [
-                    {"role": "system", "content": "Answer only from the supplied context."},
-                    {"role": "user", "content": prompt},
-                ],
-                "temperature": 0,
-                "max_tokens": max_new_tokens or self.settings.max_new_tokens,
-            },
-            timeout=60.0,
-        )
+        # Service dates and patient numbers are part of the de-identified records.
+        found = {entity.entity_type for entity in find_entities(prompt)} - {"DATE"}
+        if found:
+            raise IdentifierLeakError(f"prompt still contains: {', '.join(sorted(found))}")
+        transport = httpx.HTTPTransport(retries=3)
+        with httpx.Client(transport=transport, timeout=60.0) as client:
+            response = client.post(
+                f"{self.settings.openai_base_url.rstrip('/')}/chat/completions",
+                headers={"Authorization": f"Bearer {self.settings.openai_api_key}"},
+                json={
+                    "model": self.settings.openai_model,
+                    "messages": chat_messages(prompt),
+                    "temperature": 0,
+                    "max_tokens": self.settings.openai_max_tokens,
+                },
+            )
         response.raise_for_status()
         payload = response.json()
-        text = payload["choices"][0]["message"]["content"].strip()
+        choice = payload["choices"][0]
+        if choice.get("finish_reason") == "length":
+            raise RuntimeError("the answer was cut off: raise OPENAI_MAX_TOKENS")
+        text = (choice["message"].get("content") or "").strip()
         usage = payload.get("usage", {})
         input_tokens = int(usage.get("prompt_tokens", count_tokens(prompt)))
-        output_tokens = int(usage.get("completion_tokens", count_tokens(text)))
+        # Some servers leave reasoning tokens out of completion_tokens but still bill them.
+        total = usage.get("total_tokens")
+        output_tokens = int(total) - input_tokens if total else count_tokens(text)
         return GenerationResult(
             text=text,
             backend_name=self.name,

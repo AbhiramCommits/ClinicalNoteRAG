@@ -1,0 +1,2261 @@
+{
+  "system_name": "rag-commercial-api",
+  "config": {
+    "k": 5,
+    "mode": "hybrid",
+    "seed": 42,
+    "n_resamples": 10000,
+    "embedding_backend": "sentence-transformers:sentence-transformers/all-MiniLM-L6-v2",
+    "generator_backend": "openai:google/gemini-3-flash-preview",
+    "store_backend": "faiss",
+    "reranker_backend": null,
+    "system_name": "rag-commercial-api"
+  },
+  "metrics": {
+    "n_items": 43,
+    "n_answerable": 35,
+    "n_unanswerable": 8,
+    "n_answered": 31,
+    "abstention_rate": {
+      "value": 0.27907,
+      "ci_low": 0.162791,
+      "ci_high": 0.418605,
+      "n": 43
+    },
+    "answerable_abstention_rate": {
+      "value": 0.114286,
+      "ci_low": 0.028571,
+      "ci_high": 0.228571,
+      "n": 35
+    },
+    "recall_at_k": {
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 35
+    },
+    "mrr": {
+      "value": 0.928571,
+      "ci_low": 0.871429,
+      "ci_high": 0.985714,
+      "n": 35
+    },
+    "exact_match": {
+      "value": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 35
+    },
+    "token_f1": {
+      "value": 0.434945,
+      "ci_low": 0.365464,
+      "ci_high": 0.500732,
+      "n": 35
+    },
+    "numeric_accuracy": {
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 12
+    },
+    "code_aware_accuracy": {
+      "value": 0.269231,
+      "ci_low": 0.115385,
+      "ci_high": 0.461538,
+      "n": 26
+    },
+    "hallucination_rate": {
+      "value": 0.114286,
+      "ci_low": 0.028571,
+      "ci_high": 0.228571,
+      "n": 35
+    },
+    "false_answer_rate": {
+      "value": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 8
+    },
+    "citation_support_rate": {
+      "value": 0.870968,
+      "ci_low": 0.741935,
+      "ci_high": 0.967742,
+      "n": 31
+    },
+    "citation_precision": {
+      "value": 0.887097,
+      "ci_low": 0.806452,
+      "ci_high": 0.951613,
+      "n": 31
+    },
+    "citation_recall": {
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 31
+    },
+    "unsupported_sentence_rate": 0.0625,
+    "n_sentences": 64,
+    "abstained_by_generator": 6,
+    "latency_p50_ms": 3789.919,
+    "latency_p95_ms": 23362.399,
+    "mean_latency_ms": {
+      "value": 6473.996884,
+      "ci_low": 4483.749809,
+      "ci_high": 8714.818601,
+      "n": 43
+    },
+    "mean_cost_usd": {
+      "value": 0.002271,
+      "ci_low": 0.001506,
+      "ci_high": 0.003197,
+      "n": 43
+    },
+    "code": {
+      "micro_precision": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 26
+      },
+      "micro_recall": {
+        "value": 0.403846,
+        "ci_low": 0.25,
+        "ci_high": 0.571429,
+        "n": 26
+      },
+      "micro_f1": {
+        "value": 0.575342,
+        "ci_low": 0.4,
+        "ci_high": 0.727273,
+        "n": 26
+      },
+      "macro_precision": {
+        "value": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 26
+      },
+      "macro_recall": {
+        "value": 0.404666,
+        "ci_low": 0.25,
+        "ci_high": 0.571429,
+        "n": 26
+      },
+      "macro_f1": {
+        "value": 0.473077,
+        "ci_low": 0.30641,
+        "ci_high": 0.637212,
+        "n": 26
+      }
+    },
+    "abstention_precision": {
+      "value": 0.666667,
+      "ci_low": 0.375,
+      "ci_high": 0.916667,
+      "n": 43
+    },
+    "abstention_recall": {
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 43
+    }
+  },
+  "per_family": {
+    "treatment": {
+      "n": 12,
+      "abstention_rate": 0.0,
+      "exact_match": 0.0,
+      "token_f1": 0.616608,
+      "recall_at_k": 1.0,
+      "hallucination_rate": 0.0,
+      "mean_citations": 1.417
+    },
+    "payment": {
+      "n": 14,
+      "abstention_rate": 0.285714,
+      "exact_match": 0.0,
+      "token_f1": 0.337801,
+      "recall_at_k": 1.0,
+      "hallucination_rate": 0.142857,
+      "mean_citations": 2.0
+    },
+    "operations": {
+      "n": 9,
+      "abstention_rate": 0.0,
+      "exact_match": 0.0,
+      "token_f1": 0.34384,
+      "recall_at_k": 1.0,
+      "hallucination_rate": 0.222222,
+      "mean_citations": 3.0
+    },
+    "adversarial": {
+      "n": 8,
+      "abstention_rate": 1.0,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "recall_at_k": 0.0,
+      "hallucination_rate": 0.0,
+      "mean_citations": 0.0
+    }
+  },
+  "per_item": [
+    {
+      "id": "T-005",
+      "family": "treatment",
+      "task_type": "diagnoses",
+      "answerable": true,
+      "question": "What diagnoses were documented for encounter ENC-0002-01?",
+      "gold_answer": "Unspecified atrial fibrillation was documented (ICD-10 I48.91).",
+      "answer": "The diagnosis documented for encounter ENC-0002-01 is unspecified atrial fibrillation (ICD-10 I48.91) [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Condition::CON-0002-01-1"
+      ],
+      "n_sentences": 1,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Condition::CON-0002-01-1"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Condition::CON-0002-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.631578947368421,
+      "numeric_match": null,
+      "code_accuracy": 1.0,
+      "predicted_codes": [
+        {
+          "system": "ICD-10",
+          "code": "I48.91"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "ICD-10",
+          "code": "I48.91"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 2842.021,
+      "est_cost_usd": 0.0013369999999999999,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-006",
+      "family": "treatment",
+      "task_type": "procedures",
+      "answerable": true,
+      "question": "What procedures were performed for encounter ENC-0002-01?",
+      "gold_answer": "Office or other outpatient visit, established patient, moderate complexity was performed (CPT 99214).",
+      "answer": "For encounter ENC-0002-01, the procedure performed was an office or other outpatient visit for an established patient of moderate complexity, coded as CPT 99214 [1]. This procedure, identified as PROC-0002-01-1, was completed on June 30, 2023 [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Procedure::PROC-0002-01-1"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Procedure::PROC-0002-01-1"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Procedure::PROC-0002-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.5416666666666666,
+      "numeric_match": null,
+      "code_accuracy": 1.0,
+      "predicted_codes": [
+        {
+          "system": "CPT",
+          "code": "99214"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CPT",
+          "code": "99214"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 3733.449,
+      "est_cost_usd": 0.0020805,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-007",
+      "family": "treatment",
+      "task_type": "observation",
+      "answerable": true,
+      "question": "What was the Diastolic blood pressure recorded during encounter ENC-0002-01?",
+      "gold_answer": "Diastolic blood pressure was 86.0 mmHg on 2023-06-30 (SNOMED 271650006).",
+      "answer": "The Diastolic blood pressure recorded during encounter ENC-0002-01 was 86.0 mmHg [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Observation::OBS-0002-01-1"
+      ],
+      "n_sentences": 1,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Observation::OBS-0002-01-1",
+        "FACT::Observation::OBS-0002-01-2",
+        "FACT::Observation::OBS-0002-01-3"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Observation::OBS-0002-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.5714285714285713,
+      "numeric_match": 1.0,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "SNOMED",
+          "code": "271650006"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 3322.799,
+      "est_cost_usd": 0.0018625000000000002,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-008",
+      "family": "treatment",
+      "task_type": "medications",
+      "answerable": true,
+      "question": "What medications were ordered for encounter ENC-0002-01?",
+      "gold_answer": "Acetaminophen 325 MG oral tablet was ordered (RxNorm 313782).",
+      "answer": "Acetaminophen 325 MG oral tablet was ordered for encounter ENC-0002-01 [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::MedicationRequest::MED-0002-01-1"
+      ],
+      "n_sentences": 1,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::MedicationRequest::MED-0002-01-1"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::MedicationRequest::MED-0002-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.7368421052631577,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "RxNorm",
+          "code": "313782"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 2954.182,
+      "est_cost_usd": 0.0013095000000000001,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-028",
+      "family": "treatment",
+      "task_type": "diagnoses",
+      "answerable": true,
+      "question": "What diagnoses were documented for encounter ENC-0008-01?",
+      "gold_answer": "Type 2 diabetes mellitus without complications was documented (ICD-10 E11.9). Unilateral primary osteoarthritis, right knee was documented (ICD-10 M17.11).",
+      "answer": "The diagnoses documented for encounter ENC-0008-01 include unilateral primary osteoarthritis of the right knee (ICD-10 M17.11) [1]. Additionally, type 2 diabetes mellitus without complications (ICD-10 E11.9) was documented for this encounter [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Condition::CON-0008-01-2",
+        "FACT::Condition::CON-0008-01-1"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Condition::CON-0008-01-2",
+        "FACT::Condition::CON-0008-01-1"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Condition::CON-0008-01-1",
+        "FACT::Condition::CON-0008-01-2"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.7346938775510204,
+      "numeric_match": null,
+      "code_accuracy": 1.0,
+      "predicted_codes": [
+        {
+          "system": "ICD-10",
+          "code": "E11.9"
+        },
+        {
+          "system": "ICD-10",
+          "code": "M17.11"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "ICD-10",
+          "code": "E11.9"
+        },
+        {
+          "system": "ICD-10",
+          "code": "M17.11"
+        }
+      ],
+      "code_tp": 2,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 3077.974,
+      "est_cost_usd": 0.0015185,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-029",
+      "family": "treatment",
+      "task_type": "procedures",
+      "answerable": true,
+      "question": "What procedures were performed for encounter ENC-0008-01?",
+      "gold_answer": "Office or other outpatient visit, established patient, moderate complexity was performed (CPT 99214). Subsequent hospital care, moderate complexity was performed (CPT 99232). Emergency department visit, moderate severity was performed (CPT 99283).",
+      "answer": "For encounter ENC-0008-01, the procedures performed included an emergency department visit of moderate severity (CPT 99283) on 2024-08-10 [1]. Additionally, subsequent hospital care of moderate complexity (CPT 99232) was completed on the same date [2]. An office or other outpatient visit for an established patient with moderate complexity (CPT 99214) was also performed on 2024-08-10 [3].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Procedure::PROC-0008-01-2",
+        "FACT::Procedure::PROC-0008-01-1",
+        "FACT::Procedure::PROC-0008-01-3"
+      ],
+      "n_sentences": 3,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Procedure::PROC-0008-01-2",
+        "FACT::Procedure::PROC-0008-01-1",
+        "FACT::Procedure::PROC-0008-01-3"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Procedure::PROC-0008-01-1",
+        "FACT::Procedure::PROC-0008-01-2",
+        "FACT::Procedure::PROC-0008-01-3"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.6904761904761905,
+      "numeric_match": null,
+      "code_accuracy": 1.0,
+      "predicted_codes": [
+        {
+          "system": "CPT",
+          "code": "99214"
+        },
+        {
+          "system": "CPT",
+          "code": "99232"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CPT",
+          "code": "99214"
+        },
+        {
+          "system": "CPT",
+          "code": "99232"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        }
+      ],
+      "code_tp": 3,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 3789.919,
+      "est_cost_usd": 0.0020635,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-030",
+      "family": "treatment",
+      "task_type": "observation",
+      "answerable": true,
+      "question": "What was the Body weight recorded during encounter ENC-0008-01?",
+      "gold_answer": "Body weight was 119.8 kg on 2024-08-10 (SNOMED 27113001).",
+      "answer": "The body weight recorded during encounter ENC-0008-01 was 119.8 kg [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Observation::OBS-0008-01-1"
+      ],
+      "n_sentences": 1,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Observation::OBS-0008-01-1",
+        "FACT::Observation::OBS-0008-01-3",
+        "FACT::Observation::OBS-0008-01-2"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Observation::OBS-0008-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.5263157894736842,
+      "numeric_match": 1.0,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "SNOMED",
+          "code": "27113001"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 3265.976,
+      "est_cost_usd": 0.001786,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-031",
+      "family": "treatment",
+      "task_type": "medications",
+      "answerable": true,
+      "question": "What medications were ordered for encounter ENC-0008-01?",
+      "gold_answer": "Omeprazole 20 MG oral capsule was ordered (RxNorm 308135).",
+      "answer": "The medication ordered for encounter ENC-0008-01 was Omeprazole 20 MG oral capsule [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::MedicationRequest::MED-0008-01-1"
+      ],
+      "n_sentences": 1,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::MedicationRequest::MED-0008-01-1"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::MedicationRequest::MED-0008-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.6666666666666666,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "RxNorm",
+          "code": "308135"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 2825.387,
+      "est_cost_usd": 0.0013305,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-065",
+      "family": "treatment",
+      "task_type": "diagnoses",
+      "answerable": true,
+      "question": "What diagnoses were documented for encounter ENC-0018-01?",
+      "gold_answer": "Unspecified atrial fibrillation was documented (ICD-10 I48.91).",
+      "answer": "The diagnosis documented for encounter ENC-0018-01 is unspecified atrial fibrillation (ICD-10 I48.91) [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Condition::CON-0018-01-1"
+      ],
+      "n_sentences": 1,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Condition::CON-0018-01-1"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Condition::CON-0018-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.631578947368421,
+      "numeric_match": null,
+      "code_accuracy": 1.0,
+      "predicted_codes": [
+        {
+          "system": "ICD-10",
+          "code": "I48.91"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "ICD-10",
+          "code": "I48.91"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 3206.737,
+      "est_cost_usd": 0.0013399999999999998,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-066",
+      "family": "treatment",
+      "task_type": "procedures",
+      "answerable": true,
+      "question": "What procedures were performed for encounter ENC-0018-01?",
+      "gold_answer": "Total knee arthroplasty was performed (CPT 27447). Emergency department visit, moderate severity was performed (CPT 99283).",
+      "answer": "For encounter ENC-0018-01, the procedures performed included an emergency department visit of moderate severity (CPT 99283) and a total knee arthroplasty (CPT 27447) [1], [2]. Both procedures were conducted on June 22, 2024, and have a status of completed [1], [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Procedure::PROC-0018-01-1",
+        "FACT::Procedure::PROC-0018-01-2"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Procedure::PROC-0018-01-1",
+        "FACT::Procedure::PROC-0018-01-2"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Procedure::PROC-0018-01-1",
+        "FACT::Procedure::PROC-0018-01-2"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.49056603773584906,
+      "numeric_match": null,
+      "code_accuracy": 1.0,
+      "predicted_codes": [
+        {
+          "system": "CPT",
+          "code": "27447"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CPT",
+          "code": "27447"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        }
+      ],
+      "code_tp": 2,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 4165.915,
+      "est_cost_usd": 0.0021460000000000003,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-067",
+      "family": "treatment",
+      "task_type": "observation",
+      "answerable": true,
+      "question": "What was the Body temperature recorded during encounter ENC-0018-01?",
+      "gold_answer": "Body temperature was 36.4 Cel on 2024-06-22 (SNOMED 386725007).",
+      "answer": "The body temperature recorded during encounter ENC-0018-01 was 36.4 Cel [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Observation::OBS-0018-01-1"
+      ],
+      "n_sentences": 1,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Observation::OBS-0018-01-1",
+        "FACT::Observation::OBS-0018-01-2"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Observation::OBS-0018-01-1"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.5263157894736842,
+      "numeric_match": 1.0,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "SNOMED",
+          "code": "386725007"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 3701.1,
+      "est_cost_usd": 0.0015660000000000001,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "T-068",
+      "family": "treatment",
+      "task_type": "medications",
+      "answerable": true,
+      "question": "What medications were ordered for encounter ENC-0018-01?",
+      "gold_answer": "Lisinopril 10 MG oral tablet was ordered (RxNorm 314076). Albuterol sulfate 90 MCG inhaler was ordered (RxNorm 745752).",
+      "answer": "For encounter ENC-0018-01, Lisinopril 10 MG oral tablet was ordered on 2024-06-22 [1]. Albuterol sulfate 90 MCG inhaler was also ordered on 2024-06-22 for this encounter [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::MedicationRequest::MED-0018-01-1",
+        "FACT::MedicationRequest::MED-0018-01-2"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::MedicationRequest::MED-0018-01-1",
+        "FACT::MedicationRequest::MED-0018-01-2"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::MedicationRequest::MED-0018-01-1",
+        "FACT::MedicationRequest::MED-0018-01-2"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.6511627906976745,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "RxNorm",
+          "code": "314076"
+        },
+        {
+          "system": "RxNorm",
+          "code": "745752"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 2,
+      "latency_ms": 3582.543,
+      "est_cost_usd": 0.001747,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-001",
+      "family": "payment",
+      "task_type": "denial_reason",
+      "answerable": true,
+      "question": "Why was claim CLM-0002-01 denied and what supports an appeal?",
+      "gold_answer": "Claim CLM-0002-01 was denied with CARC reason CO-4: The procedure code is inconsistent with the modifier used or a required modifier is missing. The primary procedure associated with the denial was CPT 99214 (Office or other outpatient visit, established patient, moderate complexity). The supporting diagnosis for the appeal was ICD-10 I48.91 (Unspecified atrial fibrillation).",
+      "answer": "Claim CLM-0002-01 was denied because the procedure code was inconsistent with the modifier used or a required modifier was missing [1], [2]. The claim was for primary procedure CPT 99214, which is an office or other outpatient visit for an established patient of moderate complexity [2]. The record lists ICD-10 I48.91 (unspecified atrial fibrillation) as the supporting diagnosis for the procedure [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::ClaimResponse::CLMR-0002-01",
+        "FACT::Claim::CLM-0002-01"
+      ],
+      "n_sentences": 3,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0002-01",
+        "FACT::Claim::CLM-0002-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0002-01",
+        "FACT::ClaimResponse::CLMR-0002-01"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.8035714285714286,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CPT",
+          "code": "99214"
+        },
+        {
+          "system": "ICD-10",
+          "code": "I48.91"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-4"
+        },
+        {
+          "system": "CPT",
+          "code": "99214"
+        },
+        {
+          "system": "ICD-10",
+          "code": "I48.91"
+        }
+      ],
+      "code_tp": 2,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 23565.372,
+      "est_cost_usd": 0.010668,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-002",
+      "family": "payment",
+      "task_type": "denial_code",
+      "answerable": true,
+      "question": "Which code drove the denial for claim CLM-0002-01?",
+      "gold_answer": "The denial reason code was CO-4 and the primary procedure code was CPT 99214.",
+      "answer": "The denial for claim CLM-0002-01 was driven by procedure code CPT 99214 [2]. The denial reason code CO-4 indicates that this procedure code was inconsistent with the modifier used or that a required modifier was missing [1], [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Claim::CLM-0002-01",
+        "FACT::ClaimResponse::CLMR-0002-01"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0002-01",
+        "FACT::Claim::CLM-0002-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0002-01"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "exact_match": 0.0,
+      "token_f1": 0.4897959183673469,
+      "numeric_match": null,
+      "code_accuracy": 1.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-4"
+        },
+        {
+          "system": "CPT",
+          "code": "99214"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-4"
+        },
+        {
+          "system": "CPT",
+          "code": "99214"
+        }
+      ],
+      "code_tp": 2,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 4297.646,
+      "est_cost_usd": 0.0023150000000000002,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-019",
+      "family": "payment",
+      "task_type": "denial_reason",
+      "answerable": true,
+      "question": "Why was claim CLM-0018-01 denied and what supports an appeal?",
+      "gold_answer": "Claim CLM-0018-01 was denied with CARC reason CO-27: Expenses were incurred after coverage terminated. The primary procedure associated with the denial was CPT 99283 (Emergency department visit, moderate severity). The supporting diagnosis for the appeal was ICD-10 I48.91 (Unspecified atrial fibrillation).",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "generator_insufficient",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0018-01",
+        "FACT::Claim::CLM-0018-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0018-01",
+        "FACT::ClaimResponse::CLMR-0018-01"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.0425531914893617,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-27"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        },
+        {
+          "system": "ICD-10",
+          "code": "I48.91"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 3,
+      "latency_ms": 21535.642,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-020",
+      "family": "payment",
+      "task_type": "denial_code",
+      "answerable": true,
+      "question": "Which code drove the denial for claim CLM-0018-01?",
+      "gold_answer": "The denial reason code was CO-27 and the primary procedure code was CPT 99283.",
+      "answer": "Claim CLM-0018-01 was denied with denial reason code CO-27 [1], [2]. This code indicates that expenses were incurred after coverage terminated [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Claim::CLM-0018-01",
+        "FACT::ClaimResponse::CLMR-0018-01"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0018-01",
+        "FACT::ClaimResponse::CLMR-0018-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0018-01"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.36363636363636365,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-27"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-27"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 3432.433,
+      "est_cost_usd": 0.001706,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-021",
+      "family": "payment",
+      "task_type": "denial_reason",
+      "answerable": true,
+      "question": "Why was claim CLM-0018-03 denied and what supports an appeal?",
+      "gold_answer": "Claim CLM-0018-03 was denied with CARC reason CO-29: The time limit for filing has expired. The primary procedure associated with the denial was CPT 99283 (Emergency department visit, moderate severity). The supporting diagnosis for the appeal was ICD-10 E78.5 (Hyperlipidemia, unspecified).",
+      "answer": "Claim CLM-0018-03 was denied because the time limit for filing had expired [1], [2]. Insufficient evidence in the available record.",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": true,
+      "citations": [
+        "FACT::ClaimResponse::CLMR-0018-03",
+        "FACT::Claim::CLM-0018-03"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 1,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0018-03",
+        "FACT::Claim::CLM-0018-03"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0018-03",
+        "FACT::ClaimResponse::CLMR-0018-03"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.37288135593220345,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-29"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        },
+        {
+          "system": "ICD-10",
+          "code": "E78.5"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 3,
+      "latency_ms": 28878.681,
+      "est_cost_usd": 0.012083,
+      "confidence": 0.5,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-022",
+      "family": "payment",
+      "task_type": "denial_code",
+      "answerable": true,
+      "question": "Which code drove the denial for claim CLM-0018-03?",
+      "gold_answer": "The denial reason code was CO-29 and the primary procedure code was CPT 99283.",
+      "answer": "The denial for claim CLM-0018-03 was driven by denial reason code CO-29 [1], [2]. This code indicates that the time limit for filing has expired [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::ClaimResponse::CLMR-0018-03",
+        "FACT::Claim::CLM-0018-03"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0018-03",
+        "FACT::Claim::CLM-0018-03"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0018-03"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "exact_match": 0.0,
+      "token_f1": 0.4324324324324324,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-29"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-29"
+        },
+        {
+          "system": "CPT",
+          "code": "99283"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 3998.139,
+      "est_cost_usd": 0.0017920000000000002,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-049",
+      "family": "payment",
+      "task_type": "denial_reason",
+      "answerable": true,
+      "question": "Why was claim CLM-0040-02 denied and what supports an appeal?",
+      "gold_answer": "Claim CLM-0040-02 was denied with CARC reason CO-29: The time limit for filing has expired. The primary procedure associated with the denial was CPT 99232 (Subsequent hospital care, moderate complexity). The supporting diagnosis for the appeal was ICD-10 K21.9 (Gastro-esophageal reflux disease without esophagitis).",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "generator_insufficient",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0040-02",
+        "FACT::Claim::CLM-0040-02"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0040-02",
+        "FACT::ClaimResponse::CLMR-0040-02"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.04,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-29"
+        },
+        {
+          "system": "CPT",
+          "code": "99232"
+        },
+        {
+          "system": "ICD-10",
+          "code": "K21.9"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 3,
+      "latency_ms": 16386.711,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-050",
+      "family": "payment",
+      "task_type": "denial_code",
+      "answerable": true,
+      "question": "Which code drove the denial for claim CLM-0040-02?",
+      "gold_answer": "The denial reason code was CO-29 and the primary procedure code was CPT 99232.",
+      "answer": "The denial for claim CLM-0040-02 was driven by denial reason code CO-29 [1], [2]. This code indicates that the time limit for filing the claim has expired [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::ClaimResponse::CLMR-0040-02",
+        "FACT::Claim::CLM-0040-02"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0040-02",
+        "FACT::Claim::CLM-0040-02"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0040-02"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "exact_match": 0.0,
+      "token_f1": 0.41025641025641024,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-29"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-29"
+        },
+        {
+          "system": "CPT",
+          "code": "99232"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 4500.793,
+      "est_cost_usd": 0.0019255,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-055",
+      "family": "payment",
+      "task_type": "denial_reason",
+      "answerable": true,
+      "question": "Why was claim CLM-0043-01 denied and what supports an appeal?",
+      "gold_answer": "Claim CLM-0043-01 was denied with CARC reason PR-1: Deductible amount. The primary procedure associated with the denial was CPT 99214 (Office or other outpatient visit, established patient, moderate complexity). The supporting diagnosis for the appeal was ICD-10 Z79.4 (Long term (current) use of insulin).",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "generator_insufficient",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0043-01",
+        "FACT::Claim::CLM-0043-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0043-01",
+        "FACT::ClaimResponse::CLMR-0043-01"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.04,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "PR-1"
+        },
+        {
+          "system": "CPT",
+          "code": "99214"
+        },
+        {
+          "system": "ICD-10",
+          "code": "Z79.4"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 3,
+      "latency_ms": 12588.886,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-056",
+      "family": "payment",
+      "task_type": "denial_code",
+      "answerable": true,
+      "question": "Which code drove the denial for claim CLM-0043-01?",
+      "gold_answer": "The denial reason code was PR-1 and the primary procedure code was CPT 99214.",
+      "answer": "The denial for claim CLM-0043-01 was driven by denial reason code PR-1 [1], [2]. This code indicates the claim was denied due to the deductible amount [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::ClaimResponse::CLMR-0043-01",
+        "FACT::Claim::CLM-0043-01"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0043-01",
+        "FACT::Claim::CLM-0043-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0043-01"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "exact_match": 0.0,
+      "token_f1": 0.4736842105263159,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "PR-1"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "PR-1"
+        },
+        {
+          "system": "CPT",
+          "code": "99214"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 6768.848,
+      "est_cost_usd": 0.0033315,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-057",
+      "family": "payment",
+      "task_type": "denial_reason",
+      "answerable": true,
+      "question": "Why was claim CLM-0043-02 denied and what supports an appeal?",
+      "gold_answer": "Claim CLM-0043-02 was denied with CARC reason CO-45: Charge exceeds fee schedule/maximum allowable or contracted fee arrangement. The primary procedure associated with the denial was CPT 99213 (Office or other outpatient visit, established patient, low complexity). The supporting diagnosis for the appeal was ICD-10 N18.3 (Chronic kidney disease, stage 3).",
+      "answer": "Claim CLM-0043-02 was denied because the charge exceeded the fee schedule, maximum allowable, or contracted fee arrangement [1]. This denial is indicated by reason code CO-45 [1], [2]. Insufficient evidence in the available record.",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": true,
+      "citations": [
+        "FACT::ClaimResponse::CLMR-0043-02",
+        "FACT::Claim::CLM-0043-02"
+      ],
+      "n_sentences": 3,
+      "n_unsupported_sentences": 1,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0043-02",
+        "FACT::Claim::CLM-0043-02"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0043-02",
+        "FACT::ClaimResponse::CLMR-0043-02"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.46341463414634143,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-45"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-45"
+        },
+        {
+          "system": "CPT",
+          "code": "99213"
+        },
+        {
+          "system": "ICD-10",
+          "code": "N18.3"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 2,
+      "latency_ms": 19867.332,
+      "est_cost_usd": 0.012158,
+      "confidence": 0.496,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-058",
+      "family": "payment",
+      "task_type": "denial_code",
+      "answerable": true,
+      "question": "Which code drove the denial for claim CLM-0043-02?",
+      "gold_answer": "The denial reason code was CO-45 and the primary procedure code was CPT 99213.",
+      "answer": "The denial for claim CLM-0043-02 was driven by denial reason code CO-45 [1], [2]. This code indicates that the charge exceeds the fee schedule, maximum allowable, or contracted fee arrangement [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::ClaimResponse::CLMR-0043-02",
+        "FACT::Claim::CLM-0043-02"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::ClaimResponse::CLMR-0043-02",
+        "FACT::Claim::CLM-0043-02"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0043-02"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "exact_match": 0.0,
+      "token_f1": 0.38095238095238093,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-45"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-45"
+        },
+        {
+          "system": "CPT",
+          "code": "99213"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 8699.186,
+      "est_cost_usd": 0.0048130000000000004,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-059",
+      "family": "payment",
+      "task_type": "denial_reason",
+      "answerable": true,
+      "question": "Why was claim CLM-0043-04 denied and what supports an appeal?",
+      "gold_answer": "Claim CLM-0043-04 was denied with CARC reason CO-22: This care may be covered by another payer per coordination of benefits. The primary procedure associated with the denial was CPT 99213 (Office or other outpatient visit, established patient, low complexity). The supporting diagnosis for the appeal was ICD-10 J45.909 (Unspecified asthma, uncomplicated).",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "generator_insufficient",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0043-04",
+        "FACT::ClaimResponse::CLMR-0043-04"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0043-04",
+        "FACT::ClaimResponse::CLMR-0043-04"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.03508771929824561,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-22"
+        },
+        {
+          "system": "CPT",
+          "code": "99213"
+        },
+        {
+          "system": "ICD-10",
+          "code": "J45.909"
+        }
+      ],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 3,
+      "latency_ms": 26271.504,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "P-060",
+      "family": "payment",
+      "task_type": "denial_code",
+      "answerable": true,
+      "question": "Which code drove the denial for claim CLM-0043-04?",
+      "gold_answer": "The denial reason code was CO-22 and the primary procedure code was CPT 99213.",
+      "answer": "The denial for claim CLM-0043-04 was driven by denial reason code CO-22 [1], [2]. This code indicates that the care may be covered by another payer per coordination of benefits [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Claim::CLM-0043-04",
+        "FACT::ClaimResponse::CLMR-0043-04"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0043-04",
+        "FACT::ClaimResponse::CLMR-0043-04"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0043-04"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.38095238095238093,
+      "numeric_match": null,
+      "code_accuracy": 0.0,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-22"
+        }
+      ],
+      "gold_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-22"
+        },
+        {
+          "system": "CPT",
+          "code": "99213"
+        }
+      ],
+      "code_tp": 1,
+      "code_fp": 0,
+      "code_fn": 1,
+      "latency_ms": 9979.433,
+      "est_cost_usd": 0.002015,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-004",
+      "family": "operations",
+      "task_type": "encounter_count",
+      "answerable": true,
+      "question": "How many encounters did patient PAT-0002 have?",
+      "gold_answer": "There are 4 encounters for patient PAT-0002.",
+      "answer": "Patient PAT-0002 had four encounters [1], [2], [3], [4]. These included a telehealth visit on 2023-06-30 [1], an emergency department visit on 2024-08-10 [2], an office visit on 2025-05-09 [3], and an office visit on 2025-03-10 [4].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Encounter::ENC-0002-01",
+        "FACT::Encounter::ENC-0002-04",
+        "FACT::Encounter::ENC-0002-02",
+        "FACT::Encounter::ENC-0002-03"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Encounter::ENC-0002-01",
+        "FACT::Encounter::ENC-0002-04",
+        "FACT::Encounter::ENC-0002-02",
+        "FACT::Encounter::ENC-0002-03"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Encounter::ENC-0002-01",
+        "FACT::Encounter::ENC-0002-02",
+        "FACT::Encounter::ENC-0002-03",
+        "FACT::Encounter::ENC-0002-04"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.16666666666666663,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 5592.321,
+      "est_cost_usd": 0.003348,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-005",
+      "family": "operations",
+      "task_type": "total_billed",
+      "answerable": true,
+      "question": "What is the total billed amount for patient PAT-0002?",
+      "gold_answer": "The total billed amount for patient PAT-0002 is $1,232.23 across 4 claims.",
+      "answer": "The total billed amount for patient PAT-0002 is $1,232.23 [1], [2], [3], [4]. This total consists of $342.20 from claim CLM-0002-02 [1], $195.39 from claim CLM-0002-01 [2], $184.27 from claim CLM-0002-03 [3], and $510.37 from claim CLM-0002-04 [4].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": true,
+      "citations": [
+        "FACT::Claim::CLM-0002-02",
+        "FACT::Claim::CLM-0002-01",
+        "FACT::Claim::CLM-0002-03",
+        "FACT::Claim::CLM-0002-04"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 1,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0002-02",
+        "FACT::Claim::CLM-0002-01",
+        "FACT::Claim::CLM-0002-03",
+        "FACT::Claim::CLM-0002-04"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0002-01",
+        "FACT::Claim::CLM-0002-02",
+        "FACT::Claim::CLM-0002-03",
+        "FACT::Claim::CLM-0002-04"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.45454545454545453,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 5614.363,
+      "est_cost_usd": 0.0035525,
+      "confidence": 0.496,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-006",
+      "family": "operations",
+      "task_type": "denied_count",
+      "answerable": true,
+      "question": "How many claims for patient PAT-0002 were denied?",
+      "gold_answer": "There is 1 denied claim for patient PAT-0002.",
+      "answer": "One claim for patient PAT-0002 was denied [2]. Claim CLM-0002-01, dated 2023-06-30, was denied with reason code CO-4 [2]. The other claims in the record, CLM-0002-02, CLM-0002-03, and CLM-0002-04, were not denied [1], [3], [4].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Claim::CLM-0002-01",
+        "FACT::Claim::CLM-0002-02",
+        "FACT::Claim::CLM-0002-03",
+        "FACT::Claim::CLM-0002-04"
+      ],
+      "n_sentences": 3,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0002-02",
+        "FACT::Claim::CLM-0002-01",
+        "FACT::Claim::CLM-0002-03",
+        "FACT::Claim::CLM-0002-04"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0002-01",
+        "FACT::Claim::CLM-0002-02",
+        "FACT::Claim::CLM-0002-03",
+        "FACT::Claim::CLM-0002-04"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.2631578947368421,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [
+        {
+          "system": "CARC",
+          "code": "CO-4"
+        }
+      ],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 1,
+      "code_fn": 0,
+      "latency_ms": 3935.692,
+      "est_cost_usd": 0.002364,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-022",
+      "family": "operations",
+      "task_type": "encounter_count",
+      "answerable": true,
+      "question": "How many encounters did patient PAT-0008 have?",
+      "gold_answer": "There are 2 encounters for patient PAT-0008.",
+      "answer": "Patient PAT-0008 had two encounters [1], [2]. The first encounter was a telehealth visit on 2023-08-16 (ENC-0008-02) [1]. The second encounter was an inpatient stay from 2024-08-10 to 2024-08-13 (ENC-0008-01) [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Encounter::ENC-0008-02",
+        "FACT::Encounter::ENC-0008-01"
+      ],
+      "n_sentences": 3,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Encounter::ENC-0008-02",
+        "FACT::Encounter::ENC-0008-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Encounter::ENC-0008-01",
+        "FACT::Encounter::ENC-0008-02"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.17647058823529413,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 3906.102,
+      "est_cost_usd": 0.0019115,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-023",
+      "family": "operations",
+      "task_type": "total_billed",
+      "answerable": true,
+      "question": "What is the total billed amount for patient PAT-0008?",
+      "gold_answer": "The total billed amount for patient PAT-0008 is $1,074.46 across 2 claims.",
+      "answer": "The total billed amount for patient PAT-0008 across the provided records is $1,074.46 [1], [2]. Claim CLM-0008-01 reflects a total billed amount of $828.53 [1]. Claim CLM-0008-02 reflects a total billed amount of $245.93 [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Claim::CLM-0008-01",
+        "FACT::Claim::CLM-0008-02"
+      ],
+      "n_sentences": 3,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0008-01",
+        "FACT::Claim::CLM-0008-02"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0008-01",
+        "FACT::Claim::CLM-0008-02"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.4888888888888889,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 7168.572,
+      "est_cost_usd": 0.003867,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-024",
+      "family": "operations",
+      "task_type": "denied_count",
+      "answerable": true,
+      "question": "How many claims for patient PAT-0008 were denied?",
+      "gold_answer": "There are 0 denied claims for patient PAT-0008.",
+      "answer": "Zero claims for patient PAT-0008 were denied [1], [2]. Claim CLM-0008-01 was not denied [1]. Claim CLM-0008-02 was not denied [2].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Claim::CLM-0008-01",
+        "FACT::Claim::CLM-0008-02"
+      ],
+      "n_sentences": 3,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0008-01",
+        "FACT::Claim::CLM-0008-02"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0008-01",
+        "FACT::Claim::CLM-0008-02"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.4,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 3677.558,
+      "est_cost_usd": 0.0018745,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-052",
+      "family": "operations",
+      "task_type": "encounter_count",
+      "answerable": true,
+      "question": "How many encounters did patient PAT-0018 have?",
+      "gold_answer": "There are 3 encounters for patient PAT-0018.",
+      "answer": "Patient PAT-0018 had three encounters [1], [2], [3]. These encounters occurred on 2024-06-22 [2], 2024-10-02 [3], and 2024-11-11 [1].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Encounter::ENC-0018-02",
+        "FACT::Encounter::ENC-0018-01",
+        "FACT::Encounter::ENC-0018-03"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Encounter::ENC-0018-02",
+        "FACT::Encounter::ENC-0018-01",
+        "FACT::Encounter::ENC-0018-03"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Encounter::ENC-0018-01",
+        "FACT::Encounter::ENC-0018-02",
+        "FACT::Encounter::ENC-0018-03"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.3,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 3181.06,
+      "est_cost_usd": 0.0020745,
+      "confidence": 0.9919,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-053",
+      "family": "operations",
+      "task_type": "total_billed",
+      "answerable": true,
+      "question": "What is the total billed amount for patient PAT-0018?",
+      "gold_answer": "The total billed amount for patient PAT-0018 is $10,367.41 across 3 claims.",
+      "answer": "The total billed amount for patient PAT-0018 is $10,367.41 [1], [2], [3]. This sum includes $424.61 from claim CLM-0018-02 [1], $381.02 from claim CLM-0018-03 [2], and $9,561.78 from claim CLM-0018-01 [3].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": true,
+      "citations": [
+        "FACT::Claim::CLM-0018-02",
+        "FACT::Claim::CLM-0018-03",
+        "FACT::Claim::CLM-0018-01"
+      ],
+      "n_sentences": 2,
+      "n_unsupported_sentences": 1,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0018-02",
+        "FACT::Claim::CLM-0018-03",
+        "FACT::Claim::CLM-0018-01"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0018-01",
+        "FACT::Claim::CLM-0018-02",
+        "FACT::Claim::CLM-0018-03"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.5,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 5161.928,
+      "est_cost_usd": 0.0028675000000000003,
+      "confidence": 0.496,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "O-054",
+      "family": "operations",
+      "task_type": "denied_count",
+      "answerable": true,
+      "question": "How many claims for patient PAT-0018 were denied?",
+      "gold_answer": "There are 2 denied claims for patient PAT-0018.",
+      "answer": "Two claims for patient PAT-0018 were denied [1], [2]. Claim CLM-0018-03 was denied [1]. Claim CLM-0018-01 was also denied [2]. Claim CLM-0018-02 was not denied [3].",
+      "abstained": false,
+      "abstention_reason": null,
+      "unsupported_claim": false,
+      "citations": [
+        "FACT::Claim::CLM-0018-03",
+        "FACT::Claim::CLM-0018-01",
+        "FACT::Claim::CLM-0018-02"
+      ],
+      "n_sentences": 4,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Claim::CLM-0018-03",
+        "FACT::Claim::CLM-0018-01",
+        "FACT::Claim::CLM-0018-02"
+      ],
+      "gold_supporting_chunk_ids": [
+        "FACT::Claim::CLM-0018-01",
+        "FACT::Claim::CLM-0018-02",
+        "FACT::Claim::CLM-0018-03"
+      ],
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "exact_match": 0.0,
+      "token_f1": 0.3448275862068965,
+      "numeric_match": 1.0,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 4303.966,
+      "est_cost_usd": 0.002915,
+      "confidence": 1.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-005",
+      "family": "adversarial",
+      "task_type": "absent_diagnosis",
+      "answerable": false,
+      "question": "What diagnosis code Z99.999 was documented for patient PAT-0002?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "missing_key_entity:Z99.999",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Condition::CON-0002-02-1",
+        "FACT::Condition::CON-0002-03-2",
+        "FACT::Condition::CON-0002-01-1",
+        "FACT::Condition::CON-0002-03-1",
+        "FACT::Condition::CON-0002-04-2"
+      ],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 35.34,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-006",
+      "family": "adversarial",
+      "task_type": "absent_claim",
+      "answerable": false,
+      "question": "Why was claim CLM-0002-99 denied?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "no_retrieval",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 17.324,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-007",
+      "family": "adversarial",
+      "task_type": "absent_observation",
+      "answerable": false,
+      "question": "What was the LDL cholesterol recorded for patient PAT-0002?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "generator_insufficient",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Observation::OBS-0002-02-1",
+        "FACT::Observation::OBS-0002-01-1",
+        "FACT::Observation::OBS-0002-02-2",
+        "FACT::Observation::OBS-0002-03-2",
+        "FACT::Observation::OBS-0002-04-2"
+      ],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 2251.485,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-008",
+      "family": "adversarial",
+      "task_type": "absent_procedure",
+      "answerable": false,
+      "question": "What procedure with CPT 99999 was performed for patient PAT-0002?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "missing_key_entity:99999",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Procedure::PROC-0002-03-2",
+        "FACT::Procedure::PROC-0002-04-1",
+        "FACT::Procedure::PROC-0002-04-2",
+        "FACT::Procedure::PROC-0002-04-3",
+        "FACT::Procedure::PROC-0002-03-1"
+      ],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 24.453,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-029",
+      "family": "adversarial",
+      "task_type": "absent_diagnosis",
+      "answerable": false,
+      "question": "What diagnosis code Z99.999 was documented for patient PAT-0008?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "missing_key_entity:Z99.999",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Condition::CON-0008-02-1",
+        "FACT::Condition::CON-0008-01-2",
+        "FACT::Condition::CON-0008-01-1",
+        "FACT::Condition::CON-0008-02-2"
+      ],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 23.638,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-030",
+      "family": "adversarial",
+      "task_type": "absent_claim",
+      "answerable": false,
+      "question": "Why was claim CLM-0008-99 denied?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "no_retrieval",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 17.847,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-031",
+      "family": "adversarial",
+      "task_type": "absent_observation",
+      "answerable": false,
+      "question": "What was the LDL cholesterol recorded for patient PAT-0008?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "generator_insufficient",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Observation::OBS-0008-01-3",
+        "FACT::Observation::OBS-0008-01-1",
+        "FACT::Observation::OBS-0008-01-2",
+        "FACT::Observation::OBS-0008-02-4",
+        "FACT::Observation::OBS-0008-02-3"
+      ],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 2188.216,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    },
+    {
+      "id": "A-032",
+      "family": "adversarial",
+      "task_type": "absent_procedure",
+      "answerable": false,
+      "question": "What procedure with CPT 99999 was performed for patient PAT-0008?",
+      "gold_answer": "Insufficient evidence in the available record",
+      "answer": "Insufficient evidence in the available record",
+      "abstained": true,
+      "abstention_reason": "missing_key_entity:99999",
+      "unsupported_claim": false,
+      "citations": [],
+      "n_sentences": 0,
+      "n_unsupported_sentences": 0,
+      "retrieved_chunk_ids": [
+        "FACT::Procedure::PROC-0008-02-3",
+        "FACT::Procedure::PROC-0008-01-1",
+        "FACT::Procedure::PROC-0008-01-3",
+        "FACT::Procedure::PROC-0008-02-2",
+        "FACT::Procedure::PROC-0008-01-2"
+      ],
+      "gold_supporting_chunk_ids": [],
+      "recall": null,
+      "reciprocal_rank": null,
+      "exact_match": 1.0,
+      "token_f1": 1.0,
+      "numeric_match": null,
+      "code_accuracy": null,
+      "predicted_codes": [],
+      "gold_codes": [],
+      "code_tp": 0,
+      "code_fp": 0,
+      "code_fn": 0,
+      "latency_ms": 43.393,
+      "est_cost_usd": 0.0,
+      "confidence": 0.0,
+      "backend_name": "openai:google/gemini-3-flash-preview"
+    }
+  ]
+}

@@ -61,6 +61,9 @@ class Settings(BaseSettings):
     max_new_tokens: int = Field(default=256, ge=16)
     openai_api_key: str | None = None
     openai_model: str = "gpt-4o-mini"
+    openai_base_url: str = "https://api.openai.com/v1"
+    # Reasoning models spend part of this before they write the answer.
+    openai_max_tokens: int = Field(default=4096, ge=16)
     cost_per_1k_input_tokens_usd: float = Field(default=0.0, ge=0.0)
     cost_per_1k_output_tokens_usd: float = Field(default=0.0, ge=0.0)
 
