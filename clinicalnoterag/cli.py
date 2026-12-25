@@ -300,13 +300,16 @@ def train_command(
 def compare_systems_command(
     k: int = typer.Option(5, min=1, max=50),
     seed: int = typer.Option(42),
+    local_llm: bool = typer.Option(True, help="Also run the Qwen models (needs a GPU)."),
 ) -> None:
     """Evaluate no-RAG, RAG zero-shot, tuned reranker and LoRA systems."""
     from clinicalnoterag.train.evaluate_systems import run_system_comparison
 
     settings = get_settings()
     set_global_seed(seed)
-    result = run_system_comparison(settings=settings, k=k, seed=seed)
+    result = run_system_comparison(
+        settings=settings, k=k, seed=seed, include_lora=local_llm
+    )
     typer.echo(
         json.dumps(
             {

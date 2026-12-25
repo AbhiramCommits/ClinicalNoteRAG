@@ -7,7 +7,7 @@ are removed from the notes before they are indexed.
 > **Synthetic data only.** Code in this repository generates every patient, note and claim. No real patient data was used. This is
 > a research project, not medical advice, and it is not ready for real patient data.
 
-**Measured on:** language models on one NVIDIA A40 (48 GB), PyTorch 2.16; everything else on an Apple Silicon Mac with 16 GB.
+**Measured on:** Qwen models on one NVIDIA A40 (48 GB), PyTorch 2.16; Gemini models through Google Cloud; everything else on an Apple Silicon Mac with 16 GB.
 
 ## Results
 
@@ -23,6 +23,8 @@ get the same retrieved records.
 | Qwen2.5 0.5B + LoRA | 28 | 0 | 7 | 100% | 6% | 1.1 / 3.3 s |
 | Qwen2.5 7B, not tuned | 14 | 18 | 3 | 97% | 29% | 1.2 / 3.0 s |
 | **Qwen2.5 7B + LoRA** | **33** | 0 | 2 | 100% | 0% | 1.3 / 3.6 s |
+| Gemini 3.1 Flash-Lite, not tuned | 15 | 20 | 0 | 97% | 20% | 0.8 / 1.0 s |
+| Gemini 3 Flash (preview), not tuned | 15 | 15 | 5 | 89% | 11% | 3.8 / 23.6 s |
 
 "Complete" means every expected code and number is there and no other code is. "Unsupported sentence" is the share of
 answers with at least one sentence that has no valid citation or does not match its source.
@@ -33,6 +35,12 @@ answers with at least one sentence that has no valid citation or does not match 
   medication code. Training took 113 seconds on 162 examples.
 - **LoRA also cost the 7B model its arithmetic.** Asked for a patient's total bill, the untuned model wrote out the sum and
   got 3 of 3 right. The tuned model copied the short answer style and got 1 of 3.
+- **The commercial models had no wrong facts, but they left out codes.** They answered "Acetaminophen 325 MG was ordered"
+  without the RxNorm code that the expected answer includes. That is the same gap LoRA closed for Qwen, and the Gemini models
+  were not tuned. Both got all 3 bill totals right.
+- **The larger Gemini model was slower and no more complete.** It refused 4 of the 7 "why was this denied, and what supports an
+  appeal?" questions, because the records say nothing about appeals. Its one answer counted as wrong has the right number and an extra code.
+- An answer cost about $0.0002 with Flash-Lite and $0.003 with Flash.
 - All generators refused all 8 unanswerable questions, but the program refused 6 of them before asking the model.
 
 95% intervals and every answer are in [`results/generators/`](results/generators/).
@@ -67,7 +75,7 @@ tasks against pgvector in 153 seconds.
 
 | Checked | Not checked |
 | --- | --- |
-| Qwen2.5 0.5B and 7B, with and without LoRA | A commercial API: `rag-commercial-api` needs an OpenAI key |
+| Qwen2.5 0.5B and 7B, with and without LoRA; two Gemini models | Larger commercial models, and a prompt tuned for them |
 | Presidio, regex, and both together | Real clinical notes |
 | pgvector and Airflow in Docker | SageMaker and Azure ML: the scripts only write the deployment files |
 | Tests in CI | Review by a clinician or medical coder |
@@ -90,9 +98,12 @@ curl -s -X POST http://127.0.0.1:8000/ask -H 'Content-Type: application/json' -d
 | To repeat | Command |
 | --- | --- |
 | LoRA training and the generator comparison (GPU) | `LLM_PRIMARY_MODEL=Qwen/Qwen2.5-7B-Instruct python -m clinicalnoterag train --component lora`, then `python -m clinicalnoterag compare-systems --k 5` |
+| The commercial API rows | Set `OPENAI_API_KEY`, `OPENAI_BASE_URL` and `OPENAI_MODEL`, then `python -m clinicalnoterag compare-systems --k 5 --no-local-llm` |
 | The generator table | `python scripts/summarize_generators.py` |
 | De-identification | `python scripts/compare_deid.py` |
 | FAISS and pgvector | `docker compose up -d db`, then `python scripts/compare_vector_stores.py` |
+
+Before anything goes to an API, the prompt is checked for identifiers. If one is found, nothing is sent.
 
 Settings are in [`.env.example`](.env.example). The default generator is the extractive one, which needs no model.
 
@@ -117,6 +128,9 @@ Settings are in [`.env.example`](.env.example). The default generator is the ext
 
 - **Read the answers behind a bad score.** The "hallucination rate" of the untuned 0.5B model was 97%, but many of
   those answers were correct and only lacked `[1]`. I now report wrong facts and missing citations separately.
+- **Hidden reasoning uses up the token limit.** My first Gemini Flash run gave half sentences, because the 256-token limit for
+  local models also covered the model's reasoning. It looked like a very bad model. A cut-off answer now stops the run.
+- **My checker had to learn number words.** It marked "One claim was denied" as wrong because it only read digits.
 - **Fine-tuning copies the style of the examples, including what they leave out.** My training answers gave totals without the
   working, so the model stopped showing its working and started getting sums wrong.
 - **Be suspicious of 100%.** The extractive baseline and the regex de-identifier both scored perfectly because the test used

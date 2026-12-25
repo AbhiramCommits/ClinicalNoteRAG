@@ -98,3 +98,11 @@ def test_patient_split_is_disjoint_and_complete():
     assert not (val & test)
     assert train | val | test == set(patients)
     assert len(train) > len(val)
+
+
+def test_numeric_match_reads_the_first_number_word() -> None:
+    from clinicalnoterag.eval.metrics import numeric_match
+
+    assert numeric_match("One claim was denied [2].", 1) == 1.0
+    assert numeric_match("Zero claims were denied.", 0) == 1.0
+    assert numeric_match("Two claims were denied. [2] indicates one claim.", 1) == 0.0

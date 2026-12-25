@@ -1,4 +1,102 @@
 {
+  "gemini-3-flash-preview": {
+    "rag-commercial-api": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 15,
+        "incomplete": 15,
+        "wrong": 1,
+        "refused": 4
+      },
+      "facts_complete": {
+        "value": 0.428571,
+        "ci_low": 0.257143,
+        "ci_high": 0.6,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 0.885714,
+        "ci_low": 0.771429,
+        "ci_high": 0.971429,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 0.887097,
+        "ci_low": 0.806452,
+        "ci_high": 0.951613,
+        "n": 31
+      },
+      "citation_recall": {
+        "value": 0.885714,
+        "ci_low": 0.771429,
+        "ci_high": 0.971429,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.114286,
+        "ci_low": 0.028571,
+        "ci_high": 0.228571,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 4,
+      "latency_ms": {
+        "p50": 3790,
+        "p95": 23565
+      }
+    }
+  },
+  "gemini-3.1-flash-lite": {
+    "rag-commercial-api": {
+      "items": 43,
+      "answerable": 35,
+      "facts": {
+        "complete": 15,
+        "incomplete": 20,
+        "wrong": 0,
+        "refused": 0
+      },
+      "facts_complete": {
+        "value": 0.428571,
+        "ci_low": 0.257143,
+        "ci_high": 0.6,
+        "n": 35
+      },
+      "answers_with_a_citation": {
+        "value": 0.971429,
+        "ci_low": 0.914286,
+        "ci_high": 1.0,
+        "n": 35
+      },
+      "citation_precision": {
+        "value": 0.897059,
+        "ci_low": 0.823529,
+        "ci_high": 0.955882,
+        "n": 34
+      },
+      "citation_recall": {
+        "value": 0.92619,
+        "ci_low": 0.840476,
+        "ci_high": 0.990476,
+        "n": 35
+      },
+      "unsupported_sentence_answers": {
+        "value": 0.2,
+        "ci_low": 0.085714,
+        "ci_high": 0.342857,
+        "n": 35
+      },
+      "refused_when_it_should": 8,
+      "unanswerable": 8,
+      "refused_when_it_should_not": 0,
+      "latency_ms": {
+        "p50": 792,
+        "p95": 1008
+      }
+    }
+  },
   "qwen2.5-0.5B": {
     "rag-zero-shot": {
       "items": 43,

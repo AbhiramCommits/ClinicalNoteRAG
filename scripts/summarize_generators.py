@@ -19,6 +19,7 @@ SYSTEMS = {
     "rag-zero-shot": "Extractive rules",
     "rag-qwen-base": "Qwen, not tuned",
     "rag-lora": "Qwen with LoRA",
+    "rag-commercial-api": "Commercial API",
 }
 
 

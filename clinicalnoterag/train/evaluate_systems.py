@@ -19,6 +19,7 @@ from clinicalnoterag.rag.generators import (
     ABSTENTION_TEXT,
     ExtractiveGenerator,
     HFLocalGenerator,
+    OpenAIGenerator,
 )
 from clinicalnoterag.rag.retriever import HybridRetriever
 from clinicalnoterag.telemetry import TelemetryRecorder
@@ -222,6 +223,24 @@ def run_system_comparison(
             )
             notes[name] = generator.selection_reason
 
+        if active_settings.openai_api_key:
+            api = OpenAIGenerator(active_settings)
+            results["rag-commercial-api"] = evaluate(
+                "rag-commercial-api",
+                ClinicalAnswerer(
+                    retriever,
+                    generator=api,
+                    settings=active_settings,
+                    telemetry=TelemetryRecorder(active_settings.telemetry_path, enabled=False),
+                    system_name="rag-commercial-api",
+                ),
+                test_items,
+                k=k,
+                seed=seed,
+                eval_dir=out_dir,
+            )
+            notes["rag-commercial-api"] = active_settings.openai_model
+
         delta_metrics = ["recall", "reciprocal_rank", "exact_match", "token_f1", "hallucination"]
         deltas: dict[str, Any] = {}
         for metric in delta_metrics:
@@ -293,9 +312,9 @@ def run_system_comparison(
                 "test_retrieval_after": reranker_log.get("test_retrieval_after"),
             },
             "commercial_api": {
-                "status": "not run — no API key"
-                if not active_settings.openai_api_key
-                else "key present; not run in this build",
+                "status": f"ran {active_settings.openai_model}"
+                if active_settings.openai_api_key
+                else "not run: no API key",
             },
         }
         (out / "system_comparison.json").write_text(
@@ -329,16 +348,12 @@ def _write_markdown(
         "rag-tuned": " (reranker)",
         "rag-qwen-base": " (untuned Qwen)",
         "rag-lora": " (Qwen + LoRA)",
+        "rag-commercial-api": f" ({comparison['notes'].get('rag-commercial-api', '')})",
     }
     for name, result in results.items():
         lines.append(_row(name, result, labels.get(name, "")))
-    if not any(active_settings_key in results for active_settings_key in ["rag-commercial-api"]):
-        lines.append("| rag-commercial-api | — | — | — | — | — | — | — | — | — | — | — | — |")
     lines.extend(
         [
-            "",
-            "**Not run:** `rag-commercial-api` — no `OPENAI_API_KEY` was present in the "
-            "build environment. No numbers are invented for it.",
             "",
             "## Paired deltas: rag-tuned vs rag-zero-shot",
             "",

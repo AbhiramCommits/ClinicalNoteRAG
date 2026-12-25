@@ -137,7 +137,8 @@ PyTorch 2.15.0, Transformers 5.23.0, Sentence-Transformers 6.3.0, and FAISS
 1.16.0. `make reproduce` from a clean generated-data state exited 0 in 20:53.
 The main index used MiniLM; tests and offline smoke used hashing. The main
 generator was `extractive-offline`. LoRA adapters for Qwen2.5 0.5B and 7B were trained and
-evaluated on an NVIDIA A40. The commercial API was not run (no `OPENAI_API_KEY`).
+evaluated on an NVIDIA A40. Two Gemini models ran as the commercial API baseline
+(`results/generators/summary.md`).
 The Airflow 2.10 DAG completed against pgvector in Docker.
 
 ## 4. Results
@@ -186,7 +187,6 @@ The held-out set had 43 items from 5 patients:
 | zero-shot-no-rag | 0.000 | 0.000 | 0.000 | 0.037 | 0.000 | 0.000 | 0 | 0 |
 | rag-zero-shot | 1.000 | 0.929 | 1.000 | 1.000 | 0.000 | 0.000 | 42 | 110 |
 | rag-tuned (reranker) | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 | 0.000 | 36 | 46 |
-| rag-commercial-api | not run — no API key | | | | | | | |
 
 Paired bootstrap deltas (tuned vs zero-shot): MRR **+0.0714 [0.0143, 0.1286],
 p=0.011**; recall, exact match, token F1, hallucination, and false answer were
@@ -271,7 +271,7 @@ bundles with the index. No clinician reviewed questions, answers, or citation
 spans. The regex de-identifier finds no name
 outside its list; with Presidio added, 1.0% of notes still leak. The extractive generator's zero
 hallucination is structural. The
-commercial baseline and the cloud deployment were not run. CIs of [1.000, 1.000] reflect a small, easy benchmark.
+cloud deployment was not run, and the commercial baseline covers two small Gemini models. CIs of [1.000, 1.000] reflect a small, easy benchmark.
 
 ## 8. Future work
 
